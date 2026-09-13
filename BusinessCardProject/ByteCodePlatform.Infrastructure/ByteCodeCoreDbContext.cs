@@ -7,10 +7,11 @@ using ByteCodePlatform.Domain.Entities.Course.Theme;
 using ByteCodePlatform.Infrastructure.Configuration;
 using ByteCodePlatform.Infrastructure.Configuration.FieldProperties;
 using Microsoft.EntityFrameworkCore;
+using Transactions.Interfaces;
 
 namespace ByteCodePlatform.Infrastructure
 {
-    public class ByteCodeCoreDbContext : DbContext, IByteCodeCoreDbContext
+    public class ByteCodeCoreDbContext : DbContext, IByteCodeCoreDbContext, ITransactionalDbContext
     {
         private readonly string _defaultSchema = "bytecode_core";
         

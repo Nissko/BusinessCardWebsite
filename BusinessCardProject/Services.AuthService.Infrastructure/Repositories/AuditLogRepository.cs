@@ -1,39 +1,28 @@
 ﻿using DTOs.DTO.Auth;
-using Microsoft.EntityFrameworkCore;
+using MediatR;
+using Services.AuthService.Application.Application.Command;
+using Services.AuthService.Application.Application.Query;
 using Services.AuthService.Application.Common.Interfaces;
-using Services.AuthService.Domain.Entities;
 
 namespace Services.AuthService.Infrastructure.Repositories
 {
     public class AuditLogRepository : IAuditLogRepository
     {
-        private readonly IAuthDbContext _context;
+        private readonly IMediator _mediator;
 
-        public AuditLogRepository(IAuthDbContext context)
+        public AuditLogRepository(IMediator mediator)
         {
-            _context = context ?? throw new ArgumentNullException(nameof(context));
+            _mediator = mediator ?? throw new ArgumentNullException(nameof(mediator));
         }
 
-        public async Task Log(Guid userId, string action, string? details = null, string? ipAddress = null,
-            string? userAgent = null, CancellationToken ct = default)
+        public async Task Log(AddAuditLogCommand command)
         {
-            var log = new AuditLogEntity(userId, action, details,  ipAddress, userAgent);
-            _context.AuditLogs.Add(log);
-            await _context.SaveChangesAsync(ct);
+            _ = await _mediator.Send(command);
         }
 
-        public async Task<IReadOnlyList<AuditLogDto>> GetLogsForUser(Guid userId, int page, int pageSize,
-            CancellationToken ct = default)
+        public async Task<IReadOnlyList<AuditLogDto>> GetLogsForUser(GetAuditLogsForUserQuery query)
         {
-            var skip = (page - 1) * pageSize;
-            return await _context.AuditLogs
-                .Where(l => l.UserId == userId)
-                .OrderByDescending(l => l.CreatedAt)
-                .Skip(skip)
-                .Take(pageSize)
-                .Select(l => new AuditLogDto(
-                    l.UserId, l.Action, l.Details, l.CreatedAt, l.IpAddress, l.UserAgent))
-                .ToListAsync(ct);
+            return await _mediator.Send(query);
         }
     }
 }

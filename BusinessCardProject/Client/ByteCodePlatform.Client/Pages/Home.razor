@@ -1,12 +1,20 @@
 ﻿@page "/"
 @page "/home"
-@using BusinessCardProject.Client.Widgets.home.about_languages
 @using BusinessCardProject.Client.Widgets.home.about_me
+@using BusinessCardProject.Client.Widgets.home.about_languages
 
 <PageTitle>Главная</PageTitle>
 
-<MudContainer MaxWidth="MaxWidth.Large" Class="mt-8 mb-8">
-    <AboutMe />
-    <MudSpacer />
-    <AboutLanguages />
-</MudContainer>
+<div class="home-page">
+    <MudContainer MaxWidth="MaxWidth.Large" Class="py-8">
+        <MudGrid Spacing="8" Justify="Justify.Center">
+            <MudItem xs="12">
+                <AboutMe />
+            </MudItem>
+
+            <MudItem xs="12">
+                <AboutLanguages />
+            </MudItem>
+        </MudGrid>
+    </MudContainer>
+</div>

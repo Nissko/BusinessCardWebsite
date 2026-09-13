@@ -6,6 +6,7 @@ using NodaTime;
 using RequestModels.User;
 using Services.AuthService.Application.Application.Command;
 using Services.AuthService.Application.Application.Extensions;
+using Services.AuthService.Application.Application.Query;
 using Services.AuthService.Application.Common.Interfaces;
 using Services.AuthService.Application.Common.Interfaces.GrpcClients;
 using Services.AuthService.Domain.Enums;
@@ -45,17 +46,17 @@ namespace Services.AuthService.Presentation.Services
             _userSettings = userSettings ?? throw new ArgumentNullException(nameof(userSettings));
             _coreGrpcService = coreGrpcService ?? throw new ArgumentNullException(nameof(coreGrpcService));
         }
-        
+
         [AllowAnonymous]
         public override async Task<LoginResponse> Login(LoginRequest request, ServerCallContext context)
         {
             try
             {
-                var user = await _users.GetUserByEmail(request.Email.ToLower())
+                var user = await _users.GetUserByEmail(new GetUserByEmailQuery(request.Email.ToLower()))
                            ?? throw new RpcException(new Status(StatusCode.Unauthenticated,
                                "Invalid or expired email"));
 
-                if (await _failedLoginAttempts.IsLockedOut(user.Id))
+                if (await _failedLoginAttempts.IsLockedOut(new FailedLoginAttemptIsLockedOutQuery(user.Id)))
                 {
                     _logger.LogWarning("Пользователь {UserId} заблокирован по причине превышения попыток входа",
                         user.Id);
@@ -63,11 +64,12 @@ namespace Services.AuthService.Presentation.Services
                         "Аккаунт временно заблокирован. Попробуйте позже"));
                 }
 
-                if (!await _users.VerifyPassword(user.Id, request.Password))
+                if (!await _users.VerifyPassword(new VerifyPasswordQuery(user.Id, request.Password)))
                 {
-                    await _failedLoginAttempts.RecordAttempt(user.Id);
+                    await _failedLoginAttempts.RecordAttempt(new FailedLoginAttemptRecordAttemptCommand(user.Id));
                     var failures = await _failedLoginAttempts.GetConsecutiveFailures(
-                        user.Id, SystemClock.Instance.GetCurrentInstant().Minus(Duration.FromHours(24)));
+                        new FailedLoginGetConsecutiveFailuresQuery(user.Id, SystemClock.Instance.GetCurrentInstant()
+                            .Minus(Duration.FromHours(24))));
 
                     if (failures >= 5)
                     {
@@ -78,22 +80,22 @@ namespace Services.AuthService.Presentation.Services
                     throw new RpcException(new Status(StatusCode.Unauthenticated, "Неверный email или пароль"));
                 }
 
-                await _failedLoginAttempts.ClearAttempts(user.Id);
+                await _failedLoginAttempts.ClearAttempts(new FailedLoginClearAttemptsCommand(user.Id));
 
-                if (!await _users.CheckVerificationAcc(user.Id))
+                if (!await _users.CheckVerificationAcc(new CheckVerificationAccountQuery(user.Id)))
                 {
                     throw new RpcException(new Status(StatusCode.Unauthenticated, "Account not verified"));
                 }
 
-                var accessToken = await _mediator.Send(new TokenGenerateAccessTokenCommand(user));
-                var refreshToken = await _mediator.Send(new TokenGenerateRefreshTokenCommand());
-                var userAgent = await _mediator.Send(new GetUserAgentCommand(context));
+                var accessToken = await _mediator.Send(new TokenGenerateAccessTokenQuery(user));
+                var refreshToken = await _mediator.Send(new TokenGenerateRefreshTokenQuery());
+                var userAgent = await _mediator.Send(new GetUserAgentQuery(context));
 
-                await _refreshToken.Save(refreshToken, user.Id.ToString(),
-                    SystemClock.Instance.GetCurrentInstant() + Duration.FromDays(1), userAgent);
+                await _refreshToken.Save(new SaveRefreshTokenCommand(refreshToken, user.Id.ToString(),
+                    SystemClock.Instance.GetCurrentInstant() + Duration.FromDays(1), userAgent));
 
                 // Логирование действий пользователя
-                await _mediator.Send(new CreateAuditLogCommand(user.Id, nameof(Login), context));
+                await _mediator.Send(new CreateAuditLogQuery(user.Id, nameof(Login), context));
 
                 return new LoginResponse
                 {
@@ -115,23 +117,24 @@ namespace Services.AuthService.Presentation.Services
         {
             try
             {
-                var tokenInfo = await _refreshToken.GetAndInvalidate(request.RefreshToken);
+                var tokenInfo = await _refreshToken.GetAndInvalidate(
+                    new GetAndInvalidateRefreshTokenCommand(request.RefreshToken));
                 if (tokenInfo == null || tokenInfo.IsExpired)
                 {
                     throw new RpcException(new Status(StatusCode.Unauthenticated, "Invalid or expired refresh token"));
                 }
 
-                var user = await _users.GetUser(Guid.TryParse(tokenInfo.UserId, out var userId)
+                var user = await _users.GetUser(new GetUserQuery(Guid.TryParse(tokenInfo.UserId, out var userId)
                     ? userId
                     : throw new RpcException(new Status(StatusCode.Unauthenticated,
-                        "Invalid or expired refresh token")));
+                        "Invalid or expired refresh token"))));
 
-                var newAccessToken = await _mediator.Send(new TokenGenerateAccessTokenCommand(user));
-                var newRefreshToken = await _mediator.Send(new TokenGenerateRefreshTokenCommand());
-                var userAgent = await _mediator.Send(new GetUserAgentCommand(context));
+                var newAccessToken = await _mediator.Send(new TokenGenerateAccessTokenQuery(user));
+                var newRefreshToken = await _mediator.Send(new TokenGenerateRefreshTokenQuery());
+                var userAgent = await _mediator.Send(new GetUserAgentQuery(context));
 
-                await _refreshToken.Save(newRefreshToken, user.Id.ToString(),
-                    SystemClock.Instance.GetCurrentInstant() + Duration.FromDays(1), userAgent);
+                await _refreshToken.Save(new SaveRefreshTokenCommand(newRefreshToken, user.Id.ToString(),
+                    SystemClock.Instance.GetCurrentInstant() + Duration.FromDays(1), userAgent));
 
                 return new RefreshTokenResponse
                 {
@@ -152,7 +155,7 @@ namespace Services.AuthService.Presentation.Services
         {
             try
             {
-                await _refreshToken.Revoke(request.RefreshToken);
+                await _refreshToken.Revoke(new RevokeRefreshTokenCommand(request.RefreshToken));
                 return new LogoutResponse();
             }
             catch (Exception ex)
@@ -168,11 +171,11 @@ namespace Services.AuthService.Presentation.Services
         {
             try
             {
-                var result = await _accountVerifications
-                    .VerificationRecord(request.UserId.ToGuid(), request.VerificationCode);
+                var result = await _accountVerifications.VerificationRecord(new VerificationRecordCommand
+                    (request.UserId.ToGuid(), request.VerificationCode));
 
                 // Логирование действий пользователя
-                await _mediator.Send(new CreateAuditLogCommand(request.UserId.ToGuid(),
+                await _mediator.Send(new CreateAuditLogQuery(request.UserId.ToGuid(),
                     nameof(VerificationAccount), context));
 
                 return new VerificationAccountResponse
@@ -184,7 +187,7 @@ namespace Services.AuthService.Presentation.Services
             {
                 _logger.LogError(ex, "Ошибка в методе {MethodName}", nameof(VerificationAccount));
                 // Логирование действий пользователя
-                await _mediator.Send(new CreateAuditLogCommand(request.UserId.ToGuid(),
+                await _mediator.Send(new CreateAuditLogQuery(request.UserId.ToGuid(),
                     nameof(VerificationAccount), context, ex));
                 throw new RpcException(new Status(StatusCode.Internal, "Произошла внутренняя ошибка"));
             }
@@ -239,7 +242,7 @@ namespace Services.AuthService.Presentation.Services
         {
             try
             {
-                var user = await _users.GetUser(request.UserId.ToGuid());
+                var user = await _users.GetUser(new GetUserQuery(request.UserId.ToGuid()));
                 return new()
                 {
                     UserId = user.Id.ToString(),
@@ -265,7 +268,7 @@ namespace Services.AuthService.Presentation.Services
         {
             try
             {
-                var user = await _users.GetUserByEmail(request.UserEmail);
+                var user = await _users.GetUserByEmail(new GetUserByEmailQuery(request.UserEmail));
                 return new()
                 {
                     UserId = user.Id.ToString(),
@@ -292,7 +295,7 @@ namespace Services.AuthService.Presentation.Services
         {
             try
             {
-                var response = await _users.AddAuthorRole(request.UserId.ToGuid());
+                var response = await _users.AddAuthorRole(new AddAuthorRoleCommand(request.UserId.ToGuid()));
                 return new()
                 {
                     Success = response
@@ -326,7 +329,7 @@ namespace Services.AuthService.Presentation.Services
         {
             try
             {
-                await _mediator.Send(new SendPasswordResetCommand(request.Email));
+                await _mediator.Send(new SendPasswordResetQuery(request.Email));
                 return new UserBooleanResponse { Success = true };
             }
             catch (Exception ex)
@@ -342,7 +345,7 @@ namespace Services.AuthService.Presentation.Services
         {
             try
             {
-                await _mediator.Send(new ResetPasswordCommand(request.UserId.ToGuid(), request.ResetToken,
+                await _mediator.Send(new ResetPasswordQuery(request.UserId.ToGuid(), request.ResetToken,
                     request.NewPassword));
                 return new UserBooleanResponse { Success = true };
             }
@@ -358,7 +361,7 @@ namespace Services.AuthService.Presentation.Services
             try
             {
                 var userId = Guid.Parse(request.UserId);
-                await _refreshToken.RevokeAllForUser(userId.ToString());
+                await _refreshToken.RevokeAllForUser(new RevokeAllRefreshTokensForUserCommand(userId.ToString()));
 
                 return new LogoutAllResponse { Success = true };
             }
@@ -378,8 +381,8 @@ namespace Services.AuthService.Presentation.Services
                 var accessToken = !string.IsNullOrEmpty(request.AccessToken)
                     ? request.AccessToken
                     : throw new Exception("Пользователь не авторизован");
-                var sessions =
-                    await _refreshToken.GetActiveSessions(accessToken, request.Limit, context.CancellationToken);
+                var sessions = await _refreshToken.GetActiveSessions(
+                    new GetActiveRefreshTokenSessionsQuery(accessToken, request.Limit));
 
                 var response = new ActiveSessionsResponse();
                 foreach (var s in sessions)
@@ -408,8 +411,8 @@ namespace Services.AuthService.Presentation.Services
         {
             try
             {
-                var tokenInfo =
-                    await _refreshToken.CheckOfExpireRefreshToken(request.RefreshToken, context.CancellationToken);
+                var tokenInfo = await _refreshToken.CheckOfExpireRefreshToken(
+                    new CheckOfExpireRefreshTokenQuery(request.RefreshToken));
                 return new ValidateRefreshTokenResponse
                 {
                     IsValid = tokenInfo != null,
@@ -437,7 +440,7 @@ namespace Services.AuthService.Presentation.Services
                     throw new RpcException(new Status(StatusCode.InvalidArgument,
                         "Неправильный формат UserId из токена"));
 
-                var user = await _users.GetUser(userId)
+                var user = await _users.GetUser(new GetUserQuery(userId))
                            ?? throw new RpcException(new Status(StatusCode.NotFound, "Пользователь не найден"));
 
                 return new UserInfoResponse
@@ -480,7 +483,7 @@ namespace Services.AuthService.Presentation.Services
                     throw new RpcException(new Status(StatusCode.InvalidArgument,
                         "Неправильный формат UserId из токена"));
 
-                var settings = await _userSettings.GetByUserId(userId);
+                var settings = await _userSettings.GetByUserId(new GetUserSettingsByUserIdQuery(userId));
 
                 return new UserSettingsResponse
                 {
@@ -513,8 +516,8 @@ namespace Services.AuthService.Presentation.Services
                     throw new RpcException(new Status(StatusCode.InvalidArgument,
                         "Неправильный формат UserId из токена"));
 
-                await _userSettings.Save(userId, request.JsonSettings);
-                var settings = await _userSettings.GetByUserId(userId);
+                await _userSettings.Save(new SaveUserSettingsCommand(userId, request.JsonSettings));
+                var settings = await _userSettings.GetByUserId(new GetUserSettingsByUserIdQuery(userId));
 
                 return new UserSettingsResponse
                 {
@@ -534,7 +537,8 @@ namespace Services.AuthService.Presentation.Services
         }
 
         [Authorize]
-        public override async Task<UpdateUserAvatarResponse> UpdateUserAvatar(UpdateUserAvatarRequest request, ServerCallContext context)
+        public override async Task<UpdateUserAvatarResponse> UpdateUserAvatar(UpdateUserAvatarRequest request,
+            ServerCallContext context)
         {
             try
             {
@@ -546,18 +550,19 @@ namespace Services.AuthService.Presentation.Services
                     throw new RpcException(new Status(StatusCode.InvalidArgument,
                         "Неправильный формат UserId из токена"));
 
-                var user = await _users.GetUser(userId);
+                var user = await _users.GetUser(new GetUserQuery(userId));
 
                 /*обновляем аватар в auth-service*/
-                var updateUserAvatar = await _users.UpdateUserAvatar(user.Id, request.AvatarId);
+                var updateUserAvatar =
+                    await _users.UpdateUserAvatar(new UpdateUserAvatarCommand(user.Id, request.AvatarId));
 
                 if (user.IsAuthor)
                 {
                     var updateUserAvatarCore = await _coreGrpcService.UpdateUserAuthorAvatar(userId, request.AvatarId);
                     return new UpdateUserAvatarResponse { Result = updateUserAvatarCore && updateUserAvatar };
                 }
-                
-                return new UpdateUserAvatarResponse { Result = updateUserAvatar};
+
+                return new UpdateUserAvatarResponse { Result = updateUserAvatar };
             }
             catch (Exception ex)
             {

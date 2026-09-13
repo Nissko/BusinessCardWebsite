@@ -2,10 +2,11 @@ using Microsoft.EntityFrameworkCore;
 using Services.AuthService.Application.Common.Interfaces;
 using Services.AuthService.Domain.Entities;
 using Services.AuthService.Infrastructure.Configurations;
+using Transactions.Interfaces;
 
 namespace Services.AuthService.Infrastructure
 {
-    public class AuthDbContext : DbContext, IAuthDbContext
+    public class AuthDbContext : DbContext, IAuthDbContext, ITransactionalDbContext
     {
         private readonly string _defaultSchema = "bytecode_auth";
 

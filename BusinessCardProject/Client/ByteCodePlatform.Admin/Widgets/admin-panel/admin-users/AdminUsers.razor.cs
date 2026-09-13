@@ -32,7 +32,7 @@ namespace ByteCodePlatform.Admin.Widgets.admin_panel.admin_users
                         1 => "asc",
                         _ => "desc"
                     }
-                });
+                }, cancellationToken: token);
 
                 if (response is null)
                 {

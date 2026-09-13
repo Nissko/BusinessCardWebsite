@@ -1,70 +1,38 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
-using NodaTime;
+﻿using MediatR;
+using Services.AuthService.Application.Application.Command;
+using Services.AuthService.Application.Application.Query;
 using Services.AuthService.Application.Common.Interfaces;
-using Services.AuthService.Domain.Entities;
 
 namespace Services.AuthService.Infrastructure.Repositories
 {
     public class FailedLoginAttemptRepository : IFailedLoginAttemptRepository
     {
-        private readonly IAuthDbContext _context;
-        private readonly int _maxAttempts;
-        private readonly TimeSpan _lockoutDuration;
-        private readonly TimeSpan _cleanupWindow;
+        private readonly IMediator _mediator;
 
-        public FailedLoginAttemptRepository(IAuthDbContext context, IConfiguration configuration)
+
+        public FailedLoginAttemptRepository(IMediator mediator)
         {
-            _context = context ?? throw new ArgumentNullException(nameof(context));
-            _maxAttempts = configuration.GetValue<int>("AuthSettings:MaxFailedAttempts", 5);
-            _lockoutDuration = TimeSpan.FromMinutes(configuration.GetValue<double>("AuthSettings:LockoutMinutes", 15));
-            _cleanupWindow = TimeSpan.FromHours(configuration.GetValue<double>("AuthSettings:CleanupWindowHours", 24));
+            _mediator = mediator ?? throw new ArgumentNullException(nameof(mediator));
         }
 
-        public async Task RecordAttempt(Guid userId, CancellationToken ct = default)
+        public async Task RecordAttempt(FailedLoginAttemptRecordAttemptCommand command)
         {
-            var now = SystemClock.Instance.GetCurrentInstant();
-            var windowStart = now.Minus(Duration.FromTicks(_cleanupWindow.Ticks));
-
-            var oldAttempts = _context.FailedLoginAttempts
-                .Where(x => x.UserId == userId && x.AttemptedAt < windowStart);
-            _context.FailedLoginAttempts.RemoveRange(oldAttempts);
-
-            var recentCount = await _context.FailedLoginAttempts
-                .CountAsync(x => x.UserId == userId && x.AttemptedAt >= windowStart, ct);
-
-            if (recentCount < _maxAttempts)
-            {
-                _context.FailedLoginAttempts.Add(new FailedLoginAttemptEntity(userId));
-                await _context.SaveChangesAsync(ct);
-            }
+            _ = await _mediator.Send(command);
         }
 
-        public async Task<bool> IsLockedOut(Guid userId, CancellationToken ct = default)
+        public async Task<bool> IsLockedOut(FailedLoginAttemptIsLockedOutQuery query)
         {
-            var now = SystemClock.Instance.GetCurrentInstant();
-            var lockoutStart = now.Minus(Duration.FromTicks(_lockoutDuration.Ticks));
-
-            var count = await _context.FailedLoginAttempts
-                .CountAsync(x => x.UserId == userId && x.AttemptedAt >= lockoutStart, ct);
-
-            return count >= _maxAttempts;
+            return await _mediator.Send(query);
         }
 
-        public async Task ClearAttempts(Guid userId, CancellationToken ct = default)
+        public async Task ClearAttempts(FailedLoginClearAttemptsCommand command)
         {
-            var attempts = await _context.FailedLoginAttempts
-                .Where(x => x.UserId == userId)
-                .ToListAsync(ct);
-
-            _context.FailedLoginAttempts.RemoveRange(attempts);
-            await _context.SaveChangesAsync(ct);
+            _ = await _mediator.Send(command);
         }
 
-        public async Task<int> GetConsecutiveFailures(Guid userId, Instant windowStart, CancellationToken ct = default)
+        public async Task<int> GetConsecutiveFailures(FailedLoginGetConsecutiveFailuresQuery query)
         {
-            return await _context.FailedLoginAttempts
-                .CountAsync(x => x.UserId == userId && x.AttemptedAt >= windowStart, ct);
+            return await _mediator.Send(query);
         }
     }
 }

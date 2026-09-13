@@ -1,74 +1,45 @@
-using ByteCodePlatform.Application.Common.Interfaces;
-using ByteCodePlatform.Application.Common.Interfaces.GrpcClients;
+using ByteCodePlatform.Application.Application.Repositories.Commands.Users;
+using ByteCodePlatform.Application.Application.Repositories.Queries.Users;
 using ByteCodePlatform.Application.Common.Interfaces.Repositories;
-using ByteCodePlatform.Domain.Entities;
-using ByteCodePlatform.Domain.Extensions;
 using DTOs.DTO.Pagination;
 using DTOs.DTO.User;
-using Microsoft.EntityFrameworkCore;
-using NodaTime;
+using MediatR;
 using RequestModels.User;
 
 namespace ByteCodePlatform.Infrastructure.Repositories
 {
-    public class UserRepository(IByteCodeCoreDbContext context, IAuthGrpcService authGrpcService) : IUserRepository
+    public class UserRepository(IMediator mediator) : IUserRepository
     {
-        private readonly IByteCodeCoreDbContext _context = context ?? throw new ArgumentNullException(nameof(context));
-
-        private readonly IAuthGrpcService _authGrpcService = authGrpcService
-                                                             ?? throw new ArgumentNullException(
-                                                                 nameof(authGrpcService));
+        private readonly IMediator _mediator = mediator ?? throw new ArgumentNullException(nameof(mediator));
 
         public async Task<bool> CreateUser(Guid userId)
         {
-            var newUser = new UserEntity(userId);
+            var addUser = await _mediator.Send(new AddUserCommand(userId));
+            if (!addUser) throw new Exception("Произошла ошибка при добавлении нового пользователя");
 
-            _context.User.Add(newUser);
-            await _context.SaveChangesAsync(CancellationToken.None);
-
-            return true;
+            return addUser;
         }
 
         public async Task<UserAuthorDto> CreateAuthorUser(CreateAuthorRequest request)
         {
-            var user = await _context.User.FirstOrDefaultAsync(x => x.UserId == request.UserId) ??
-                       throw new("Пользователь не найден");
-            var userAuthService = await _authGrpcService.GetAuthorUserInfo(user.UserId);
+            var createAuthor = await _mediator.Send(new AddAuthorCommand(request.UserId)) ??
+                               throw new Exception("Произошла ошибка при добавлении нового автора");
 
-            var newAuthor = new AuthorEntity(userAuthService.Name, userAuthService.Surname, "", userAuthService.AvatarId,
-                SystemClock.Instance.GetCurrentInstant(), null, null, request.UserId);
-            var addRole = await _authGrpcService.AddAuthorRole(newAuthor.UserId);
-
-            if (!addRole) throw new Exception("Не удалось добавить роль");
-
-            _context.Author.Add(newAuthor);
-            _context.User.Update(user);
-
-            await _context.SaveChangesAsync(CancellationToken.None);
-
-            var response = new UserAuthorDto(newAuthor.Id, user.GetUserCoreDto(),
-                newAuthor.Name, newAuthor.Surname, newAuthor.AboutUs, newAuthor.AvatarId);
-
-            return response;
+            return createAuthor;
         }
 
         public async Task<PaginationDto<UserDto>> GetUsersFromSearch(GetUsersSearchRequest request)
         {
-            var usersInfo = await _authGrpcService.GetUsersInfoFromSearch(new GetUsersSearchRequest(request.Page,
-                request.PageSize, request.Search, request.SortBy, request.SortDirection));
-            return usersInfo;
+            return await _mediator.Send(new SearchUsersQuery(request.Page, request.PageSize, request.Search,
+                request.SortBy, request.SortDirection));
         }
 
-        public async Task<bool> UpdateAuthorAvatar(Guid userId, string avatarId)
+        public async Task<bool> UpdateAuthorAvatar(UpdateAuthorAvatarCommand request)
         {
-            var author = await _context.Author.FirstOrDefaultAsync(au => au.UserId == userId)
-                         ?? throw new Exception("Автор не найден");
-            author.UpdateAuthorAvatar(avatarId);
-            
-            _context.Author.Update(author);
-            await _context.SaveChangesAsync(CancellationToken.None);
-            
-            return true;
+            var updateUserAvatar = await _mediator.Send(request);
+            if (!updateUserAvatar) throw new Exception("Произошла ошибка при обновлении аватара автора");
+
+            return await _mediator.Send(request);
         }
     }
 }

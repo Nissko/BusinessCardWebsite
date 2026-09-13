@@ -3,6 +3,7 @@ using ByteCodePlatform.API.ProtoMappers.Course.Modules;
 using ByteCodePlatform.API.ProtoMappers.Course.ProgramLanguages;
 using ByteCodePlatform.API.ProtoMappers.Course.Themes;
 using ByteCodePlatform.Application.Application.Extensions;
+using ByteCodePlatform.Application.Application.Repositories.Queries.Courses;
 using ByteCodePlatform.Application.Common.Interfaces.Repositories;
 using ByteCodePlatform.Domain.Enums;
 using CourseService.Proto;
@@ -24,20 +25,6 @@ namespace ByteCodePlatform.API.Services
         {
             _courseService = courseService ?? throw new ArgumentNullException(nameof(courseService));
             _logger = logger ?? throw new ArgumentNullException(nameof(logger));
-        }
-
-        [AllowAnonymous]
-        public override async Task<CheckGrpcCourseTimingResponse> CheckGrpcCourseTiming(
-            CheckGrpcCourseTimingRequest request, ServerCallContext context)
-        {
-            var resultCheck = await _courseService.CheckGrpcCourseTiming();
-            
-            return new CheckGrpcCourseTimingResponse
-            {
-                DateTime = resultCheck.DateTime.ToTimestamp(),
-                Health = resultCheck.Health,
-                GrpcService = resultCheck.GrpcServiceName
-            };
         }
 
         #region ProgrammingLanguage
@@ -89,7 +76,8 @@ namespace ByteCodePlatform.API.Services
         {
             try
             {
-                var courseThemes = await _courseService.GetCourseThemes(request.IgnoreFilters);
+                var courseThemes =
+                    await _courseService.GetCourseThemes(new GetCourseThemesQuery(request.IgnoreFilters));
                 return new()
                 {
                     CourseThemes = { courseThemes.ToProtoCourseThemeInfoList() }
@@ -101,13 +89,14 @@ namespace ByteCodePlatform.API.Services
                 throw new RpcException(new Status(StatusCode.Internal, "Произошла внутренняя ошибка"));
             }
         }
-        
+
         [AllowAnonymous]
-        public override async Task<CourseThemeInfoResponse> GetCourseThemeById(GetCourseThemeByIdRequest request, ServerCallContext context)
+        public override async Task<CourseThemeInfoResponse> GetCourseThemeById(GetCourseThemeByIdRequest request,
+            ServerCallContext context)
         {
             try
             {
-                var courseTheme = await _courseService.GetCourseTheme(request.Id.ToGuid());
+                var courseTheme = await _courseService.GetCourseTheme(new GetCourseThemeQuery(request.Id.ToGuid()));
                 return courseTheme.ToProtoCourseThemeInfo();
             }
             catch (Exception ex)
@@ -142,12 +131,13 @@ namespace ByteCodePlatform.API.Services
         }
 
         [AllowAnonymous]
-        public override async Task<CourseThemePropertiesResponse> GetCourseThemeProperties(GetCourseThemePropertiesRequest request, ServerCallContext context)
+        public override async Task<CourseThemePropertiesResponse> GetCourseThemeProperties(
+            GetCourseThemePropertiesRequest request, ServerCallContext context)
         {
             try
             {
                 var courseThemeProperties = await _courseService
-                    .GetCourseThemeProperties(request.CourseThemeId.ToGuid());
+                    .GetCourseThemeProperties(new GetCourseThemePropertiesQuery(request.CourseThemeId.ToGuid()));
                 return courseThemeProperties.ToProtoGetFieldPropertiesCourseThemeId();
             }
             catch (Exception ex)
@@ -202,8 +192,8 @@ namespace ByteCodePlatform.API.Services
         {
             try
             {
-                var courseModules = await _courseService.GetCourseModulesFromCourse(request.CourseId.ToGuid(),
-                    request.IgnoreFilters);
+                var courseModules = await _courseService.GetCourseModulesFromCourse(new GetCourseModulesFromCourseQuery(request.CourseId.ToGuid(),
+                    request.IgnoreFilters));
                 return new()
                 {
                     CourseModules = { courseModules.ToProtoCourseModuleInfoList() }
@@ -241,7 +231,7 @@ namespace ByteCodePlatform.API.Services
             try
             {
                 var courseModuleProperties = await _courseService
-                    .GetCourseModuleProperties(request.CourseModuleId.ToGuid());
+                    .GetCourseModuleProperties(new GetCourseModulePropertiesQuery(request.CourseModuleId.ToGuid()));
                 return courseModuleProperties.ToProtoGetFieldPropertiesCourseModuleId();
             }
             catch (Exception ex)
@@ -296,7 +286,8 @@ namespace ByteCodePlatform.API.Services
             try
             {
                 var courseContents = await _courseService
-                    .GetCourseContentsFromModuleId(request.ModuleId.ToGuid(), request.IgnoreFilters);
+                    .GetCourseContentsFromModuleId(new GetCourseContentsFromModuleIdQuery(
+                        request.ModuleId.ToGuid(), request.IgnoreFilters));
                 return new()
                 {
                     CourseContents = { courseContents.ToProtoCourseContentInfoList() }
@@ -335,7 +326,9 @@ namespace ByteCodePlatform.API.Services
             try
             {
                 var courseContentProperties = await _courseService
-                    .GetCourseContentProperties(request.CourseContentId.ToGuid());
+                    .GetCourseContentProperties(new GetCourseContentPropertiesQuery(
+                        request.CourseContentId.ToGuid())
+                    );
                 return courseContentProperties.ToProtoGetFieldPropertiesCourseContentId();
             }
             catch (Exception ex)

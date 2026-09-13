@@ -13,8 +13,7 @@ namespace Services.AuthService.Application.Application.Extensions
             
             // Регистрируем MediatR
             services.AddMediatR(Assembly.GetExecutingAssembly());
-
-
+            
             return services;
         }
     }

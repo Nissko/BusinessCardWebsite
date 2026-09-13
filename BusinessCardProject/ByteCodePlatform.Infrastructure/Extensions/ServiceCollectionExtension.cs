@@ -4,10 +4,11 @@ using ByteCodePlatform.Application.Common.Interfaces;
 using ByteCodePlatform.Application.Common.Interfaces.GrpcClients;
 using ByteCodePlatform.Application.Common.Interfaces.Repositories;
 using ByteCodePlatform.Infrastructure.Repositories;
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Transactions.Interfaces;
+using Transactions.Providers;
 
 namespace ByteCodePlatform.Infrastructure.Extensions
 {
@@ -25,17 +26,22 @@ namespace ByteCodePlatform.Infrastructure.Extensions
                     npgsqlOptions => npgsqlOptions.UseNodaTime()
                 ).UseLazyLoadingProxies());
             
-            //Регистрация сервисов
-            services.AddScoped<IMediator, Mediator>();
+            services.AddScoped<IByteCodeCoreDbContext>(sp => 
+                sp.GetRequiredService<ByteCodeCoreDbContext>());
+        
+            services.AddScoped<ITransactionalDbContext>(sp => 
+                sp.GetRequiredService<ByteCodeCoreDbContext>());
             
-            //Репозитории
-            services.AddScoped<IByteCodeCoreDbContext, ByteCodeCoreDbContext>();
+            // Репозитории
             services.AddScoped<IUserRepository, UserRepository>();
             services.AddScoped<ICourseRepository, CourseRepository>();
             
-            //Клиенты
+            // Клиенты
             services.AddScoped<IAuthGrpcService, AuthServiceGrpcServiceClient>();
-
+            
+            // Транзакции
+            services.AddTransactionPipeline();
+            
             services.AddApplication();
 
             return services;

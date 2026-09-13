@@ -1,4 +1,4 @@
-using DTOs.DTO.Course;
+using ByteCodePlatform.Application.Application.Repositories.Queries.Courses;
 using DTOs.DTO.Course.Content;
 using DTOs.DTO.Course.Module;
 using DTOs.DTO.Course.ProgramLanguage;
@@ -11,12 +11,6 @@ namespace ByteCodePlatform.Application.Common.Interfaces.Repositories
 {
     public interface ICourseRepository
     {
-        
-        /// <summary>
-        /// Проверка состояния gRPC
-        /// </summary>
-        Task<CheckGrpcCourseTimingDto> CheckGrpcCourseTiming();
-        
         #region ProgrammingLanguage
 
         /// <summary>
@@ -36,12 +30,12 @@ namespace ByteCodePlatform.Application.Common.Interfaces.Repositories
         /// <summary>
         /// Вывод тем
         /// </summary>
-        Task<List<CourseThemeDto>> GetCourseThemes(bool ignoreFilters = false);
+        Task<List<CourseThemeDto>> GetCourseThemes(GetCourseThemesQuery query);
 
         /// <summary>
         /// Вывод темы по Id
         /// </summary>
-        Task<CourseThemeDto> GetCourseTheme(Guid courseId);
+        Task<CourseThemeDto> GetCourseTheme(GetCourseThemeQuery query);
 
         /// <summary>
         /// Изменение информации темы
@@ -51,7 +45,7 @@ namespace ByteCodePlatform.Application.Common.Interfaces.Repositories
         /// <summary>
         /// Получение свойст на темы курса
         /// </summary>
-        Task<CourseThemePropertiesDto> GetCourseThemeProperties(Guid courseThemeId);
+        Task<CourseThemePropertiesDto> GetCourseThemeProperties(GetCourseThemePropertiesQuery query);
 
         #endregion
 
@@ -66,21 +60,21 @@ namespace ByteCodePlatform.Application.Common.Interfaces.Repositories
         /// Вывод всех модулей курсов
         /// </summary>
         Task<List<CourseModuleDto>> GetCourseModules();
-        
+
         /// <summary>
         /// Вывод всех модулей курса
         /// </summary>
-        Task<List<CourseModuleDto>> GetCourseModulesFromCourse(Guid courseId, bool ignoreFilters = false);
+        Task<List<CourseModuleDto>> GetCourseModulesFromCourse(GetCourseModulesFromCourseQuery query);
 
         /// <summary>
         /// Изменение модуля курса
         /// </summary>
         Task<CourseModuleDto> UpdateCourseModule(UpdateCourseModuleRequest request);
-        
+
         /// <summary>
         /// Получение свойств модуля
         /// </summary>
-        Task<CourseModulePropertiesDto> GetCourseModuleProperties(Guid courseModuleId);
+        Task<CourseModulePropertiesDto> GetCourseModuleProperties(GetCourseModulePropertiesQuery query);
 
         #endregion
 
@@ -95,21 +89,21 @@ namespace ByteCodePlatform.Application.Common.Interfaces.Repositories
         /// Вывод контента курсов
         /// </summary>
         Task<List<CourseContentDto>> GetCourseContents();
-        
+
         /// <summary>
         /// Вывод контента модуля
         /// </summary>
-        Task<List<CourseContentDto>> GetCourseContentsFromModuleId(Guid moduleId, bool ignoreFilters = false);
+        Task<List<CourseContentDto>> GetCourseContentsFromModuleId(GetCourseContentsFromModuleIdQuery query);
 
         /// <summary>
         /// Изменение контента курса
         /// </summary>
         Task<CourseContentDto> UpdateCourseContent(UpdateCourseContentRequest request);
-        
+
         /// <summary>
         /// Получение свойств с контента курса
         /// </summary>
-        Task<CourseContentPropertiesDto> GetCourseContentProperties(Guid courseContentId);
+        Task<CourseContentPropertiesDto> GetCourseContentProperties(GetCourseContentPropertiesQuery query);
 
         #endregion
     }

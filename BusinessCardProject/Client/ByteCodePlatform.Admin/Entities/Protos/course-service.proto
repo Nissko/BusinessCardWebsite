@@ -6,8 +6,6 @@ import "google/protobuf/timestamp.proto";
 option csharp_namespace = "CourseService.Proto";
 
 service CourseService {
-  rpc CheckGrpcCourseTiming (CheckGrpcCourseTimingRequest) returns (CheckGrpcCourseTimingResponse);
-
   // Языки программирования
   //
   rpc GetProgrammingLanguages (GetProgrammingLanguagesRequest) returns (ProgrammingLanguagesInfoResponse);
@@ -49,7 +47,6 @@ service CourseService {
   rpc GetCourseContentProperties (GetCourseContentPropertiesRequest) returns (CourseContentPropertiesResponse);
 }
 
-message CheckGrpcCourseTimingRequest {}
 message GetProgrammingLanguagesRequest {}
 
 // Темы курсов
@@ -145,12 +142,6 @@ message UpdateCourseContentRequest {
 
 message GetCourseContentPropertiesRequest {
   string course_content_id = 1;
-}
-
-message CheckGrpcCourseTimingResponse {
-  google.protobuf.Timestamp date_time = 1;
-  bool health = 2;
-  string grpc_service = 3;
 }
 
 // Языки программирования

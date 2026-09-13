@@ -1,3 +1,4 @@
+using ByteCodePlatform.Application.Application.Repositories.Commands.Users;
 using DTOs.DTO.Pagination;
 using DTOs.DTO.User;
 using RequestModels.User;
@@ -24,6 +25,6 @@ namespace ByteCodePlatform.Application.Common.Interfaces.Repositories
         /// <summary>
         /// Изменение аватара автора
         /// </summary>
-        Task<bool> UpdateAuthorAvatar(Guid userId, string avatarId);
+        Task<bool> UpdateAuthorAvatar(UpdateAuthorAvatarCommand request);
     }
 }

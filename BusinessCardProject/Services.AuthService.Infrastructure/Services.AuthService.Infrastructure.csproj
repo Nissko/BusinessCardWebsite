@@ -9,6 +9,7 @@
     <ItemGroup>
       <ProjectReference Include="..\Enumerations\Enumerations.csproj" />
       <ProjectReference Include="..\Services.AuthService.Application\Services.AuthService.Application.csproj" />
+      <ProjectReference Include="..\Transactions\Transactions.csproj" />
     </ItemGroup>
 
     <ItemGroup>

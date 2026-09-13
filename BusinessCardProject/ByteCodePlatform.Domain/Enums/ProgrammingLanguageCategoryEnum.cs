@@ -41,6 +41,11 @@ namespace ByteCodePlatform.Domain.Enums
             }
         }
 
+        public static Guid GetId(ProgrammingLanguageCategoryEnum value)
+        {
+            return value.Id;
+        }
+
         private static readonly ProgrammingLanguageCategoryEnum Csharp = new(
             Guid.Parse("40e6391f-6e0b-4743-9893-38dbd30cfab2"),
             "C#".ToUpperInvariant());

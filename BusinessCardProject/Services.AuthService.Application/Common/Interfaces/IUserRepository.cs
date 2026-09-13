@@ -1,6 +1,8 @@
 using DTOs.DTO.Pagination;
 using DTOs.DTO.User;
 using RequestModels.User;
+using Services.AuthService.Application.Application.Command;
+using Services.AuthService.Application.Application.Query;
 
 namespace Services.AuthService.Application.Common.Interfaces
 {
@@ -19,38 +21,38 @@ namespace Services.AuthService.Application.Common.Interfaces
         /// <summary>
         /// Изменение аватара пользователя
         /// </summary>
-        Task<bool> UpdateUserAvatar(Guid userId, string avatarId);
+        Task<bool> UpdateUserAvatar(UpdateUserAvatarCommand command);
 
         /// <summary>
         /// Получение пользователя
         /// </summary>
-        Task<UserDto> GetUser(Guid userId);
+        Task<UserDto> GetUser(GetUserQuery query);
 
         /// <summary>
         /// Поиск пользователя по почте
         /// </summary>
-        Task<UserDto> GetUserByEmail(string email);
+        Task<UserDto> GetUserByEmail(GetUserByEmailQuery query);
 
         /// <summary>
         /// Проверка пароля
         /// </summary>
         /// <returns></returns>
-        Task<bool> VerifyPassword(Guid userId, string plainPassword);
+        Task<bool> VerifyPassword(VerifyPasswordQuery query);
 
         /// <summary>
         /// Проверка верификации аккаунта
         /// </summary>
-        Task<bool> CheckVerificationAcc(Guid userId);
+        Task<bool> CheckVerificationAcc(CheckVerificationAccountQuery query);
 
         /// <summary>
         /// Список ролей пользователя
         /// </summary>
-        Task<List<string>> GetRoles(Guid userId);
+        Task<List<string>> GetRoles(GetRolesQuery query);
 
         /// <summary>
         /// Добавление роли автора из ядра
         /// </summary>
-        Task<bool> AddAuthorRole(Guid userId);
+        Task<bool> AddAuthorRole(AddAuthorRoleCommand command);
 
         /// <summary>
         /// Получение всех пользователей для админки
@@ -60,6 +62,6 @@ namespace Services.AuthService.Application.Common.Interfaces
         /// <summary>
         /// Изменение пароля
         /// </summary>
-        Task<bool> UpdatePassword(Guid userId, string passwordHash);
+        Task<bool> UpdatePassword(UpdateUserPasswordCommand command);
     }
 }

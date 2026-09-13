@@ -1,5 +1,6 @@
 using ByteCodePlatform.API.ProtoMappers.Course.Users;
 using ByteCodePlatform.Application.Application.Extensions;
+using ByteCodePlatform.Application.Application.Repositories.Commands.Users;
 using ByteCodePlatform.Application.Common.Interfaces.Repositories;
 using ByteCodePlatform.Domain.Enums;
 using Grpc.Core;
@@ -85,7 +86,8 @@ namespace ByteCodePlatform.API.Services
         {
             try
             {
-                var isUpdateAuthorAvatar = await _userService.UpdateAuthorAvatar(request.UserId.ToGuid(), request.AvatarId);
+                var isUpdateAuthorAvatar = await _userService.UpdateAuthorAvatar(new UpdateAuthorAvatarCommand(
+                    request.UserId.ToGuid(), request.AvatarId));
                 return new ChangeAuthorAvatarResponse { Result = isUpdateAuthorAvatar };
             }
             catch (Exception ex)

@@ -1,5 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
-using NodaTime;
+﻿using MediatR;
+using Services.AuthService.Application.Application.Command;
+using Services.AuthService.Application.Application.Query;
 using Services.AuthService.Application.Common.Interfaces;
 using Services.AuthService.Domain.Entities;
 
@@ -7,67 +8,31 @@ namespace Services.AuthService.Infrastructure.Repositories
 {
     public class PasswordResetRepository : IPasswordResetRepository
     {
-        private readonly IAuthDbContext _context;
+        private readonly IMediator _mediator;
 
-        public PasswordResetRepository(IAuthDbContext context)
+        public PasswordResetRepository(IMediator mediator)
         {
-            _context = context ?? throw new ArgumentNullException(nameof(context));
+            _mediator = mediator ?? throw new ArgumentNullException(nameof(mediator));
         }
 
-        public async Task<string> CreateRecord(Guid userId, CancellationToken ct = default)
+        public async Task<string> CreateRecord(CreatePasswordResetRecordCommand command)
         {
-            var user = await _context.User.FindAsync([userId], ct)
-                       ?? throw new Exception("Пользователь не найден");
-
-            var existing = await _context.PasswordResets
-                .Where(r => r.UserId == user.Id && !r.IsUsed && r.ExpiresAt > SystemClock.Instance.GetCurrentInstant())
-                .ToListAsync(ct);
-
-            if (existing.Any())
-            {
-                _context.PasswordResets.RemoveRange(existing);
-                await _context.SaveChangesAsync(ct);
-            }
-
-            var token = Guid.NewGuid().ToString("N");
-            var record = new PasswordResetEntity(user.Id, token);
-            
-            _context.PasswordResets.Add(record);
-            await _context.SaveChangesAsync(ct);
-
-            return record.ResetToken;
+            return await _mediator.Send(command);
         }
 
-        public async Task<PasswordResetEntity?> GetValidRecord(Guid userId, string token,
-            CancellationToken ct = default)
+        public async Task<PasswordResetEntity?> GetValidRecord(GetPasswordResetValidRecordQuery query)
         {
-            var now = SystemClock.Instance.GetCurrentInstant();
-            return await _context.PasswordResets
-                .AsNoTracking()
-                .FirstOrDefaultAsync(r => r.UserId == userId && r.ResetToken == token && !r.IsUsed && r.ExpiresAt > now,
-                    ct);
+            return await _mediator.Send(query);
         }
 
-        public async Task MarkAsUsed(Guid userId, string token, CancellationToken ct = default)
+        public async Task MarkAsUsed(PasswordResetRecordMarkAsUsedCommand command)
         {
-            var record = await _context.PasswordResets
-                .FirstOrDefaultAsync(r => r.UserId == userId && r.ResetToken == token, ct);
-
-            if (record != null)
-            {
-                record.MarkAsUsed();
-                await _context.SaveChangesAsync(ct);
-            }
+            _ = await _mediator.Send(command);
         }
 
-        public async Task RevokeAllForUser(Guid userId, CancellationToken ct = default)
+        public async Task RevokeAllForUser(PasswordResetRevokeAllForUserCommand command)
         {
-            var records = await _context.PasswordResets
-                .Where(r => r.UserId == userId && !r.IsUsed)
-                .ToListAsync(ct);
-
-            _context.PasswordResets.RemoveRange(records);
-            await _context.SaveChangesAsync(ct);
+            _ = await _mediator.Send(command);
         }
     }
 }

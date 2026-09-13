@@ -1,4 +1,6 @@
-﻿using Services.AuthService.Domain.Entities;
+﻿using Services.AuthService.Application.Application.Command;
+using Services.AuthService.Application.Application.Query;
+using Services.AuthService.Domain.Entities;
 
 namespace Services.AuthService.Application.Common.Interfaces
 {
@@ -7,21 +9,21 @@ namespace Services.AuthService.Application.Common.Interfaces
         /// <summary>
         /// Создание новой запись для сброса пароля
         /// </summary>
-        Task<string> CreateRecord(Guid userId, CancellationToken ct = default);
+        Task<string> CreateRecord(CreatePasswordResetRecordCommand command);
 
         /// <summary>
         /// Получение действительной записи сброса пароля
         /// </summary>
-        Task<PasswordResetEntity?> GetValidRecord(Guid userId, string token, CancellationToken ct = default);
+        Task<PasswordResetEntity?> GetValidRecord(GetPasswordResetValidRecordQuery query);
 
         /// <summary>
         /// Для пометки, что запись была использована
         /// </summary>
-        Task MarkAsUsed(Guid userId, string token, CancellationToken ct = default);
+        Task MarkAsUsed(PasswordResetRecordMarkAsUsedCommand command);
 
         /// <summary>
         /// Удаление всех записей с таблицы
         /// </summary>
-        Task RevokeAllForUser(Guid userId, CancellationToken ct = default);
+        Task RevokeAllForUser(PasswordResetRevokeAllForUserCommand command);
     }
 }

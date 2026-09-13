@@ -18,7 +18,5 @@ namespace Services.AuthService.Application.Common.Interfaces
         public DbSet<UserSettingEntity> UserSettings { get; set; }
 
         void Migrate();
-
-        Task<int> SaveChangesAsync(CancellationToken cancellationToken);
     }
 }

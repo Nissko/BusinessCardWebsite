@@ -23,7 +23,5 @@ namespace ByteCodePlatform.Application.Common.Interfaces
         public DbSet<CourseContentFieldPropertyEntity> CourseContentFieldProperty { get; set; }
 
         void Migrate();
-
-        Task<int> SaveChangesAsync(CancellationToken cancellationToken);
     }
 }

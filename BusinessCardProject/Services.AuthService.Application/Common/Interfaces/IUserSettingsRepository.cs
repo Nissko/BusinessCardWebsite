@@ -1,4 +1,6 @@
-﻿using Services.AuthService.Domain.Entities;
+﻿using Services.AuthService.Application.Application.Command;
+using Services.AuthService.Application.Application.Query;
+using Services.AuthService.Domain.Entities;
 
 namespace Services.AuthService.Application.Common.Interfaces
 {
@@ -7,11 +9,11 @@ namespace Services.AuthService.Application.Common.Interfaces
         /// <summary>
         /// 
         /// </summary>
-        Task<UserSettingEntity?> GetByUserId(Guid userId);
+        Task<UserSettingEntity?> GetByUserId(GetUserSettingsByUserIdQuery query);
 
         /// <summary>
         /// 
         /// </summary>
-        Task Save(Guid userId, string jsonSettings);
+        Task Save(SaveUserSettingsCommand command);
     }
 }

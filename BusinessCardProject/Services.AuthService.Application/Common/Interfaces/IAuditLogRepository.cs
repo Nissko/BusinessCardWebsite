@@ -1,4 +1,6 @@
 ﻿using DTOs.DTO.Auth;
+using Services.AuthService.Application.Application.Command;
+using Services.AuthService.Application.Application.Query;
 
 namespace Services.AuthService.Application.Common.Interfaces
 {
@@ -7,13 +9,11 @@ namespace Services.AuthService.Application.Common.Interfaces
         /// <summary>
         /// 
         /// </summary>
-        Task Log(Guid userId, string action, string? details = null, string? ipAddress = null, string? userAgent = null,
-            CancellationToken ct = default);
+        Task Log(AddAuditLogCommand command);
 
         /// <summary>
         /// 
         /// </summary>
-        Task<IReadOnlyList<AuditLogDto>> GetLogsForUser(Guid userId, int page, int pageSize,
-            CancellationToken ct = default);
+        Task<IReadOnlyList<AuditLogDto>> GetLogsForUser(GetAuditLogsForUserQuery query);
     }
 }

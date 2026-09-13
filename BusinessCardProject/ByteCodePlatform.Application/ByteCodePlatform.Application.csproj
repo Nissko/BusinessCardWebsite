@@ -23,6 +23,7 @@
       <ProjectReference Include="..\ContractualDTOs\DTOs\DTOs.csproj" />
       <ProjectReference Include="..\ContractualDTOs\RequestModels\RequestModels.csproj" />
       <ProjectReference Include="..\Protobufs\Protobufs.csproj" />
+      <ProjectReference Include="..\Transactions\Transactions.csproj" />
     </ItemGroup>
 
     <ItemGroup>

@@ -1,4 +1,5 @@
-﻿using NodaTime;
+﻿using Services.AuthService.Application.Application.Command;
+using Services.AuthService.Application.Application.Query;
 
 namespace Services.AuthService.Application.Common.Interfaces
 {
@@ -7,21 +8,21 @@ namespace Services.AuthService.Application.Common.Interfaces
         /// <summary>
         /// Добавление записи об неудачной попытке входа
         /// </summary>
-        Task RecordAttempt(Guid userId, CancellationToken ct = default);
+        Task RecordAttempt(FailedLoginAttemptRecordAttemptCommand command);
 
         /// <summary>
         /// Проверяет на блокировку пользователя
         /// </summary>
-        Task<bool> IsLockedOut(Guid userId, CancellationToken ct = default);
+        Task<bool> IsLockedOut(FailedLoginAttemptIsLockedOutQuery query);
 
         /// <summary>
         /// Очистка истории
         /// </summary>
-        Task ClearAttempts(Guid userId, CancellationToken ct = default);
+        Task ClearAttempts(FailedLoginClearAttemptsCommand command);
 
         /// <summary>
         /// Возврат кол-ва неудачных последовательных попыток 
         /// </summary>
-        Task<int> GetConsecutiveFailures(Guid userId, Instant windowStart, CancellationToken ct = default);
+        Task<int> GetConsecutiveFailures(FailedLoginGetConsecutiveFailuresQuery query);
     }
 }
