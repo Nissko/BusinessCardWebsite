@@ -1,0 +1,101 @@
+@using Severity = MudBlazor.Severity
+@implements IDisposable
+
+<MudCard Elevation="3" Class="rounded-xl overflow-hidden auth-form-card">
+
+    <MudCardContent Class="pb-2">
+        <div class="d-flex flex-column align-center text-center mb-5">
+            <MudAvatar Color="Color.Primary" Variant="Variant.Filled" Class="mb-3 auth-form-icon">
+                <MudIcon Icon="@Icons.Material.Rounded.PersonAdd" Size="Size.Large"/>
+            </MudAvatar>
+            <MudText Class="auth-form-heading" Typo="Typo.h5" HtmlTag="h1">
+                Начни свой путь
+            </MudText>
+        </div>
+
+        <p class="auth-subtitle">Новые знания и возможности — с первого шага.</p>
+        <MudForm Model="@_model" @ref="@_form" Validation="@_validator.ValidateValue" ValidationDelay="300">
+            <MudGrid Spacing="3">
+                <MudItem xs="12" sm="6">
+                    <MudTextField @bind-Value="_model.Surname"
+                                  For="@(() => _model.Surname)"
+                                  Immediate="true"
+                                  Label="Фамилия"
+                                  Variant="Variant.Outlined"
+                                  Margin="Margin.Dense"
+                                  @onkeydown="HandleEnter"/>
+                </MudItem>
+                <MudItem xs="12" sm="6">
+                    <MudTextField @bind-Value="_model.Name"
+                                  For="@(() => _model.Name)"
+                                  Immediate="true"
+                                  Label="Имя"
+                                  Variant="Variant.Outlined"
+                                  Margin="Margin.Dense"
+                                  @onkeydown="HandleEnter"/>
+                </MudItem>
+
+                <MudItem xs="12">
+                    <MudTextField @bind-Value="_model.NickName"
+                                  For="@(() => _model.NickName)"
+                                  Immediate="true"
+                                  Label="Никнейм"
+                                  Variant="Variant.Outlined"
+                                  Margin="Margin.Dense"
+                                  @onkeydown="HandleEnter"/>
+                </MudItem>
+                <MudItem xs="12">
+                    <MudTextField @bind-Value="_model.Email"
+                                  For="@(() => _model.Email)"
+                                  Immediate="true"
+                                  Label="Электронная почта" InputType="InputType.Email" autocomplete="email"
+                                  Variant="Variant.Outlined"
+                                  Margin="Margin.Dense"
+                                  @onkeydown="HandleEnter"/>
+                </MudItem>
+
+                <MudItem xs="12">
+                    <MudTextField @bind-Value="_model.Password"
+                                  For="@(() => _model.Password)"
+                                  Immediate="true"
+                                  Label="Пароль" autocomplete="new-password"
+                                  Variant="Variant.Outlined"
+                                  Margin="Margin.Dense"
+                                  InputType="@_passwordInputType"
+                                  Adornment="Adornment.End"
+                                  AdornmentIcon="@_passwordIcon"
+                                  IconSize="Size.Medium"
+                                  OnAdornmentClick="TogglePasswordVisibility"
+                                  @onkeydown="HandleEnter"/>
+                </MudItem>
+            </MudGrid>
+
+            @if (!string.IsNullOrEmpty(_errorMessage))
+            {
+                <MudAlert Severity="Severity.Error" Variant="Variant.Filled" Class="mt-4 rounded-lg">
+                    @_errorMessage
+                </MudAlert>
+            }
+        </MudForm>
+    </MudCardContent>
+
+    <MudCardActions Class="flex-column pa-4 pt-0 auth-form-actions">
+        <MudButton Variant="Variant.Filled"
+                   Color="Color.Primary"
+                   Size="Size.Large"
+                   OnClick="HandleRegister"
+                   Disabled="_isLoading"
+                   Class="rounded-lg auth-submit">
+            Зарегистрироваться
+        </MudButton>
+
+        <MudButton Variant="Variant.Text"
+                   Color="Color.Default"
+                   OnClick="@OnBackClick"
+                   Class="rounded-lg auth-back-link">
+            <MudIcon Icon="@Icons.Material.Rounded.ArrowBack" Size="Size.Small" Class="mr-1"/>
+            Уже есть аккаунт? <span class="auth-switch-accent">Войти</span>
+        </MudButton>
+    </MudCardActions>
+<div class="auth-legal-links"><a href="/user-agreement">Пользовательское соглашение</a><a href="/privacy-policy">Конфиденциальность</a></div>
+</MudCard>

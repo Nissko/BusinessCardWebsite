@@ -1,0 +1,25 @@
+@page "/user-profile"
+@using BusinessCardProject.Client.Widgets.user_profile.ui.active_sessions
+@using BusinessCardProject.Client.Widgets.user_profile.ui.profile_header
+@using BusinessCardProject.Client.Widgets.user_profile.ui.purchase_history
+@using BusinessCardProject.Client.Widgets.user_profile.ui.purchased_courses
+<PageTitle>Личный кабинет — БайтКод</PageTitle>
+<div class="page-shell profile-page">
+<header class="page-heading"><span class="eyebrow">ТВОЁ ПРОСТРАНСТВО</span>
+<h1>Личный кабинет</h1>
+<p>Профиль, обучение и безопасность аккаунта.</p></header>
+@if (!IsAuthenticated) { <div class="empty-state"><span class="empty-state-icon">
+<MudIcon Icon="@Icons.Material.Rounded.PersonOutline" /></span>
+<h2>Здесь будет твой профиль</h2>
+<p>Войди в аккаунт, чтобы управлять профилем и сессиями.</p>
+<MudButton Href="/login" Variant="Variant.Filled" Color="Color.Primary">Войти</MudButton></div> }
+else if (_loading) { <div class="empty-state" aria-busy="true">
+<MudProgressCircular Indeterminate="true" Color="Color.Primary" />
+<p>Загружаем профиль…</p></div> }
+else if (_error) { <div class="empty-state" role="alert">
+<h2>Профиль временно недоступен</h2>
+<p>Попробуй обновить страницу чуть позже.</p>
+<MudButton Href="/courses" Color="Color.Primary">Перейти к курсам</MudButton></div> }
+else { <ProfileHeader UserInfoResponse="_userInfo" OnAvatarUpload="RefreshUserAvatarEvent" /><ActiveSessions />
+<div class="profile-panels"><PurchasedCourses /><PurchaseHistory /></div> }
+</div>

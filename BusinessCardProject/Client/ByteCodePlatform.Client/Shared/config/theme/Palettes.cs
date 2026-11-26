@@ -1,47 +1,62 @@
-﻿using MudBlazor;
+using MudBlazor;
+namespace BusinessCardProject.Client.Shared.config.theme;
 
-namespace BusinessCardProject.Client.Shared.config.theme
+public static class Palettes
 {
-    public static class Palettes
+    // Component palette matches the application tokens in wwwroot/css/app.css.
+    public static readonly PaletteLight Light = new()
     {
-        public static readonly PaletteLight Light = new()
-        {
-            Black = "#110e2d",
-            AppbarText = "#424242",
-            AppbarBackground = "rgba(255,255,255,0.8)",
-            DrawerBackground = "#ffffff",
-            GrayLight = "#e8e8e8",
-            GrayLighter = "#f9f9f9",
-            Primary = "#4a86ff"
-        };
-
-        public static readonly PaletteDark Dark = new()
-        {
-            Primary = "#4a86ff",
-            Surface = "#1e1e2d",
-            Background = "#1a1a27",
-            BackgroundGray = "#151521",
-            AppbarText = "#92929f",
-            AppbarBackground = "rgba(26,26,39,0.8)",
-            DrawerBackground = "#1a1a27",
-            ActionDefault = "#74718e",
-            ActionDisabled = "#9999994d",
-            ActionDisabledBackground = "#605f6d4d",
-            TextPrimary = "#b2b0bf",
-            TextSecondary = "#92929f",
-            TextDisabled = "#ffffff33",
-            DrawerIcon = "#92929f",
-            DrawerText = "#92929f",
-            GrayLight = "#2a2833",
-            GrayLighter = "#1e1e2d",
-            Info = "#4a86ff",
-            Success = "#3dcb6c",
-            Warning = "#ffb545",
-            Error = "#ff3f5f",
-            LinesDefault = "#33323e",
-            TableLines = "#33323e",
-            Divider = "#292838",
-            OverlayLight = "#1e1e2d80",
-        };
-    }
+        Primary = "#5146d9",
+        Secondary = "#647c3e",
+        Background = "#f7f8f4",
+        BackgroundGray = "#edf0e9",
+        Surface = "#ffffff",
+        TextPrimary = "#20232c",
+        TextSecondary = "#676c79",
+        AppbarText = "#20232c",
+        AppbarBackground = "#f7f8f4",
+        DrawerBackground = "#ffffff",
+        DrawerText = "#20232c",
+        DrawerIcon = "#676c79",
+        LinesDefault = "#e1e4df",
+        Divider = "#e1e4df",
+        TableLines = "#e1e4df",
+        GrayLight = "#e1e4df",
+        GrayLighter = "#f7f8f4",
+        Info = "#5146d9",
+        Success = "#3d7c50",
+        Warning = "#a86c25",
+        Error = "#c83e50",
+        OverlayDark = "#15181d80"
+    };
+    public static readonly PaletteDark Dark = new()
+    {
+        Primary = "#b4acff",
+        PrimaryContrastText = "#201c36",
+        Secondary = "#d9ef83",
+        SecondaryContrastText = "#242b1d",
+        Background = "#15181d",
+        BackgroundGray = "#191d24",
+        Surface = "#1e222a",
+        TextPrimary = "#f0f2ec",
+        TextSecondary = "#b0b5c3",
+        AppbarText = "#f0f2ec",
+        AppbarBackground = "#15181d",
+        DrawerBackground = "#1e222a",
+        DrawerText = "#f0f2ec",
+        DrawerIcon = "#b0b5c3",
+        LinesDefault = "#343944",
+        Divider = "#343944",
+        TableLines = "#343944",
+        GrayLight = "#343944",
+        GrayLighter = "#1e222a",
+        ActionDefault = "#b0b5c3",
+        ActionDisabled = "#b0b5c366",
+        ActionDisabledBackground = "#343944",
+        Info = "#b4acff",
+        Success = "#91c89f",
+        Warning = "#e6b574",
+        Error = "#ff92a1",
+        OverlayDark = "#00000080"
+    };
 }

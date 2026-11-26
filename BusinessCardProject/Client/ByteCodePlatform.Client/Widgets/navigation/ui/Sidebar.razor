@@ -1,0 +1,11 @@
+<MudDrawer id="platform-navigation" Open="UserSettingService.Settings.IsDrawerOpen" OpenChanged="SetOpen"
+           Variant="DrawerVariant.Temporary" OverlayAutoClose="true" Elevation="0" Class="mobile-navigation">
+    @if (UserSettingService.Settings.IsDrawerOpen)
+    {
+        <div class="drawer-heading">
+            <span>Навигация</span>
+            <MudIconButton Icon="@Icons.Material.Rounded.Close" OnClick="Close" aria-label="Закрыть меню" />
+        </div>
+        <NavMenu />
+    }
+</MudDrawer>

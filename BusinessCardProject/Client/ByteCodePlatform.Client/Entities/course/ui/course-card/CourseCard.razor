@@ -1,0 +1,11 @@
+@using System.Globalization
+<article class="course-card">
+    <div class="course-cover"><span class="course-cover-grid" aria-hidden="true"></span><span class="course-cover-label">@CategoryName</span><span class="course-cover-symbol" aria-hidden="true">&lt;/&gt;</span><span class="course-cover-caption">БАЙТКОД / ОБУЧЕНИЕ</span></div>
+    <div class="course-card-content">
+<div class="course-meta"><span>@CategoryName</span><span>
+<MudIcon Icon="@Icons.Material.Rounded.PlayCircleOutline" Size="Size.Small" /> @RussianPlural.Format(Course.CountLessons, "урок", "урока", "уроков")</span></div>
+<h2>@Course.Name</h2>
+<p class="course-description">@Course.Description</p>
+<div class="course-card-footer"><span class="course-card-price">@(Course.IsFree ? "Бесплатно" : Course.Price.ToString("N0", CultureInfo.GetCultureInfo("ru-RU")) + " ₽")</span>
+<MudButton OnClick="OnSelectClick" Variant="Variant.Outlined" Color="Color.Primary" EndIcon="@Icons.Material.Rounded.ArrowForward" aria-label="@($"Подробнее о курсе {Course.Name}")">Подробнее</MudButton></div></div>
+</article>

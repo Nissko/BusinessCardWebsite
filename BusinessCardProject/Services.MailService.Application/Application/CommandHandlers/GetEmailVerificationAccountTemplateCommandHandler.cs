@@ -14,7 +14,7 @@ namespace Services.MailService.Application.Application.CommandHandlers
         public async Task<string> Handle(GetEmailVerificationAccountTemplateCommand request,
             CancellationToken cancellationToken)
         {
-            if (request.EmailMessageRequest.To.FirstOrDefault() == null || request == null)
+            if (request != null && (request.EmailMessageRequest.To.FirstOrDefault() == null || request == null))
             {
                 throw new Exception("Неверные данные о получателе");
             }

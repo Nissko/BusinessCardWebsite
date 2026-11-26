@@ -1,0 +1,167 @@
+@using BusinessCardProject.Client.Shared.config
+<MudContainer MaxWidth="MaxWidth.Medium" Class="my-6">
+
+    <MudPaper Elevation="1" Class="rounded-xl pa-6 mb-6 legal-document-header">
+        <MudStack Row="true" AlignItems="AlignItems.Center" Class="mb-2 text-hyphens">
+            <MudIcon Icon="@Icons.Material.Rounded.PrivacyTip" Color="Color.Primary" Size="Size.Large" />
+            <MudText Typo="Typo.h4" HtmlTag="h1" Class="font-weight-bold">
+                Политика конфиденциальности
+            </MudText>
+        </MudStack>
+        <MudText Typo="Typo.subtitle1">
+            сайта <MudText Color="Color.Primary" Inline="true" Class="font-weight-bold">@ProjectInfoGlobalEntity.ProjectName</MudText>
+        </MudText>
+    </MudPaper>
+
+    <MudText Typo="Typo.h6" Class="mt-6 mb-4 font-weight-bold d-flex align-center legal-section-heading">
+        1. Общие положения
+    </MudText>
+
+    <MudText Typo="Typo.body1" Class="mb-3 legal-paragraph">
+        <span class="font-weight-bold legal-paragraph-number">1.1.</span>
+        Настоящая Политика конфиденциальности (далее – «Политика») принята Администратором и действует в отношении всей информации, которую Администратор может получить о Пользователе сайта
+        <MudLink Href="@ProjectInfoGlobalEntity.ProjectLink" Target="_blank" Underline="Underline.Always">@ProjectInfoGlobalEntity.ProjectLink</MudLink>
+        (далее – «Сайт» или «Сервис») с любого устройства и при коммуникации с Администратором в любой форме.
+    </MudText>
+
+    <MudText Typo="Typo.body1" Class="mb-3 legal-paragraph">
+        <span class="font-weight-bold legal-paragraph-number">1.2.</span>
+        Используя cайт (просмотр, чтение текста, отправка или загрузка информации) и предоставляя свои персональные данные, Пользователь Сайта дает согласие на обработку персональных данных в соответствии с данной Политикой, если дополнительные требования к согласию не установлены настоящей Политикой.
+    </MudText>
+
+    <MudText Typo="Typo.body1" Class="mb-3 legal-paragraph">
+        <span class="font-weight-bold legal-paragraph-number">1.3.</span>
+        Для целей настоящей Политики под «Администратором» понимается самозанятый –
+        <MudText Color="Color.Primary" Inline="true" Class="font-weight-bold">@ProjectInfoGlobalEntity.ProjectOwnerSurname @ProjectInfoGlobalEntity.ProjectOwnerName @ProjectInfoGlobalEntity.ProjectOwnerPatronymic</MudText>,
+        почта: <MudLink Href="@($"mailto:{ProjectInfoGlobalEntity.ProjectOwnerEmail}")">@ProjectInfoGlobalEntity.ProjectOwnerEmail</MudLink>,
+        ИНН: <MudChip T="string" Size="Size.Small" Color="Color.Info" Class="ml-1">@ProjectInfoGlobalEntity.ProjectOwnerInn</MudChip>.
+    </MudText>
+
+    <MudText Typo="Typo.h6" Class="mt-8 mb-4 font-weight-bold d-flex align-center legal-section-heading">
+        2. Персональные данные
+    </MudText>
+
+    <MudText Typo="Typo.body1" Class="mb-3 legal-paragraph">
+        <span class="font-weight-bold legal-paragraph-number">2.1.</span>
+        Персональные данные – любая информация, относящаяся прямо или косвенно к определенному или определяемому физическому лицу (субъекту персональных данных) — Пользователю.
+    </MudText>
+
+    <MudText Typo="Typo.body1" Class="mb-3 legal-paragraph">
+        <span class="font-weight-bold legal-paragraph-number">2.2.</span>
+        Обработка персональных данных – любое действие (операция) или совокупность действий (операций) с персональными данными, совершаемое с использованием средств автоматизации или без их использования, в том числе сбор, запись, систематизация, накопление, хранение, уточнение (обновление, изменение), извлечение, использование, передача (предоставление, доступ), обезличивание, блокирование, удаление, уничтожение.
+    </MudText>
+
+    <MudText Typo="Typo.body1" Class="mb-3 legal-paragraph">
+        <span class="font-weight-bold legal-paragraph-number">2.3.</span>
+        Администратор производит обработку следующих персональных данных: фамилии, имени и отчества (при наличии) пользователя Сервиса, дату и место рождения, адрес электронной почты, статистические и иные данные, необходимые для цели пользования Сервисом.
+    </MudText>
+
+    <MudText Typo="Typo.body1" Class="mb-3 legal-paragraph">
+        <span class="font-weight-bold legal-paragraph-number">2.4.</span>
+        Cookies – небольшие по размеру текстовые файлы, хранящиеся в браузере посетителей Сервиса. На совокупности различных веб-проектов Администратора (при просмотре Сервиса происходит автоматический сбор из Cookies).
+    </MudText>
+
+    <MudText Typo="Typo.body1" Class="mb-3 legal-paragraph">
+        <span class="font-weight-bold legal-paragraph-number">2.5.</span>
+        Изменения пользовательских настроек, в результате которых файлы Cookies будут заблокированы или удалены, могут привести к недоступности отдельных компонентов Сервиса.
+    </MudText>
+
+    <MudText Typo="Typo.body1" Class="mb-3 legal-paragraph">
+        <span class="font-weight-bold legal-paragraph-number">2.6.</span>
+        Для получения доступа к материалам Сайта Пользователю необходимо зарегистрироваться путем заполнения регистрационной формы, содержащей следующие идентифицирующие Пользователя данные: ФИО, почта, логин и пароль.
+    </MudText>
+
+    <MudText Typo="Typo.body1" Class="mb-3 legal-paragraph">
+        <span class="font-weight-bold legal-paragraph-number">2.7.</span>
+        Пройдя процедуру регистрации, Пользователь считается принявшим условия Политики в полном объеме, без каких-либо исключений, оговорок, возражений.
+    </MudText>
+
+    <MudText Typo="Typo.body1" Class="mb-3 legal-paragraph">
+        <span class="font-weight-bold legal-paragraph-number">2.8.</span>
+        При регистрации в Сервисе Пользователь обязан предоставить Администратору необходимую, достоверную и актуальную информацию для формирования профиля, включая уникальные для каждого Пользователя логин (адрес электронной почты) и пароль доступа к Сервису.
+    </MudText>
+
+    <MudText Typo="Typo.body1" Class="mb-3 legal-paragraph">
+        <span class="font-weight-bold legal-paragraph-number">2.9.</span>
+        Пользователь считается прошедшим регистрацию после предоставления необходимой, достоверной и актуальной информации для формирования профиля.
+    </MudText>
+
+    <MudText Typo="Typo.body1" Class="mb-3 legal-paragraph">
+        <span class="font-weight-bold legal-paragraph-number">2.10.</span>
+        По завершении процесса регистрации Пользователь становится обладателем учетных данных. Пользователь несет ответственность за безопасность учетных данных, а также за все, что будет сделано на Сервисе под этими данными. Пользователь обязан немедленно уведомить Администратора о любом случае несанкционированного доступа к Сервису или о любом нарушении безопасности учетной информации.
+    </MudText>
+
+    <MudText Typo="Typo.h6" Class="mt-8 mb-4 font-weight-bold d-flex align-center legal-section-heading">
+        3. Цели обработки персональных данных
+    </MudText>
+
+    <MudText Typo="Typo.body1" Class="mb-3 legal-paragraph">
+        <span class="font-weight-bold legal-paragraph-number">3.1.</span>
+        Администратор обрабатывает персональные данные Пользователя для целей информационно-справочного обслуживания, а также идентификации Пользователя Сервиса.
+    </MudText>
+
+    <MudText Typo="Typo.h6" Class="mt-8 mb-4 font-weight-bold d-flex align-center legal-section-heading">
+        4. Порядок и условия обработки персональных данных
+    </MudText>
+
+    <MudText Typo="Typo.body1" Class="mb-3 legal-paragraph">
+        <span class="font-weight-bold legal-paragraph-number">4.1.</span>
+        Обработка персональных данных Пользователя осуществляется без ограничения срока, любым законным способом, в том числе в информационных системах персональных данных с использованием средств автоматизации или без использования таких средств.
+    </MudText>
+
+    <MudText Typo="Typo.body1" Class="mb-3 legal-paragraph">
+        <span class="font-weight-bold legal-paragraph-number">4.2.</span>
+        Все персональные данные Администратор получает непосредственно от Пользователя или от его представителя, либо от лица, поручившего Администратору обработку персональных данных Пользователя, за исключением случаев, предусмотренных законодательством Российской Федерации.
+    </MudText>
+
+    <MudText Typo="Typo.body1" Class="mb-3 legal-paragraph">
+        <span class="font-weight-bold legal-paragraph-number">4.3.</span>
+        Администратор вправе передавать персональные данные органам дознания и следствия, иным уполномоченным органам по основаниям, предусмотренным действующим законодательством Российской Федерации.
+    </MudText>
+
+    <MudText Typo="Typo.body1" Class="mb-3 legal-paragraph">
+        <span class="font-weight-bold legal-paragraph-number">4.4.</span>
+        Правовым основанием обработки персональных данных Администратором являются: Конституция РФ, Гражданский кодекс РФ, согласие Пользователя на обработку его персональных данных.
+    </MudText>
+
+    <MudText Typo="Typo.h6" Class="mt-8 mb-4 font-weight-bold d-flex align-center legal-section-heading">
+        5. Права пользователя
+    </MudText>
+
+    <MudText Typo="Typo.body1" Class="mb-3 legal-paragraph">
+        <span class="font-weight-bold legal-paragraph-number">5.1.</span>
+        Пользователь вправе реализовать свои права, предусмотренные законодательством Российской Федерации о персональных данных, в том числе, но не ограничиваясь: уточнять, обновлять свои персональные данные, требовать их блокирования или уничтожения; запрашивать у Администратора перечень обрабатываемых персональных данных, правовых оснований обработки, источники их получения, информацию о сроках обработки и хранения, а также иные сведения, связанные с обработкой своих персональных данных.
+    </MudText>
+
+    <MudText Typo="Typo.h6" Class="mt-8 mb-4 font-weight-bold d-flex align-center legal-section-heading">
+        6. Права и обязанности администратора
+    </MudText>
+
+    <MudText Typo="Typo.body1" Class="mb-3 legal-paragraph">
+        <span class="font-weight-bold legal-paragraph-number">6.1.</span>
+        Администратор обязуется использовать полученную персональную информацию Пользователя только в целях, названных в настоящей Политике.
+    </MudText>
+
+    <MudText Typo="Typo.body1" Class="mb-3 legal-paragraph">
+        <span class="font-weight-bold legal-paragraph-number">6.2.</span>
+        Администратор вправе не удалять данные Пользователя, необходимые для хранения в соответствии с действующим законодательством Российской Федерации.
+    </MudText>
+
+    <MudText Typo="Typo.h6" Class="mt-8 mb-4 font-weight-bold d-flex align-center legal-section-heading">
+        7. Заключительные положения
+    </MudText>
+
+    <MudText Typo="Typo.body1" Class="mb-3 legal-paragraph">
+        <span class="font-weight-bold legal-paragraph-number">7.1.</span>
+        Согласие действует в течение неограниченного времени. Пользователь вправе отозвать настоящее согласие на обработку своих персональных данных, письменно уведомив об этом Администратора по электронной почте.
+    </MudText>
+
+    <MudDivider Class="mt-8 mb-4" />
+    <MudStack Row="true" Justify="Justify.FlexEnd" AlignItems="AlignItems.Center" Class="mb-6">
+        <MudIcon Icon="@Icons.Material.Rounded.Schedule" Size="Size.Small" Class="mr-2" />
+        <MudText Typo="Typo.caption">
+            Опубликовано: 17 октября 2025 г.
+        </MudText>
+    </MudStack>
+
+</MudContainer>

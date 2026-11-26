@@ -1,15 +1,8 @@
-﻿@inherits LayoutComponentBase
+@inherits LayoutComponentBase
 @using BusinessCardProject.Client.App.providers
-@using BusinessCardProject.Client.Widgets.header
-@using BusinessCardProject.Client.Widgets.sidebar
-
-<MudLayout>
-    <ThemeProviders />
-    
-    <Header></Header>
-    <Sidebar />
-    
-    <MudMainContent Class="pt-16 pa-4">
-        @Body
-    </MudMainContent>
-</MudLayout>
+@using BusinessCardProject.Client.Widgets.header.ui
+@using BusinessCardProject.Client.Widgets.navigation.ui
+@using BusinessCardProject.Client.Widgets.footer.ui
+<MudLayout Class="platform-layout"><ThemeProviders /><Header /><Sidebar /><a href="#main-content" class="skip-link">Перейти к содержимому</a>
+<MudMainContent Class="platform-main">
+<main id="main-content" tabindex="-1">@Body</main><Footer /></MudMainContent></MudLayout>

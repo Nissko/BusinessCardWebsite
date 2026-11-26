@@ -6,9 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0"/>
 
     <!-- SEO -->
-    <title>БайтКод — Обучение C# и разработке приложений</title>
+    <title>БайтКод — пространство знаний</title>
     <meta name="description"
-          content="Учебные материалы по C#, разработке приложений и веб-приложений. Видеоуроки и статьи для начинающих и опытных разработчиков.">
+          content="Образовательная платформа: программирование, Word, Excel, подготовка к ОГЭ и ЕГЭ. Видеоуроки и обучение в своём темпе.">
     <meta name="keywords"
           content="обучение C#, C# для начинающих, уроки C#, разработка на C#, Blazor, .NET, ASP.NET, БайтКод">
     <meta name="author" content="БайтКод">
@@ -20,25 +20,28 @@
     <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png"/>
     <link rel="manifest" href="manifest.webmanifest"/>
 
-    <meta name="theme-color" content="#4a86ff">
-    <meta name="msapplication-TileColor" content="#4a86ff">
+    <meta name="theme-color" content="#5146d9">
+    <meta name="msapplication-TileColor" content="#5146d9">
 
     <link rel="preload" href="_content/MudBlazor/MudBlazor.min.css" as="style" crossorigin>
     <link href="_content/MudBlazor/MudBlazor.min.css" rel="stylesheet"/>
 
-    <link rel="stylesheet" href="css/app.css" type="text/css">
+    <link rel="stylesheet" href="css/app.css?v=20261017-3" type="text/css">
 
     <script src="js/init.js"></script>
 </head>
 
 <body>
     <div id="app">
-        <div class="spinner"></div>
-        <div class="loading-progress-text">Загрузка...</div>
+        <div class="app-loading" role="status">
+            <div class="loading-brand">БайтКод <span aria-hidden="true">↗</span></div>
+            <div class="spinner" aria-hidden="true"></div>
+            <div class="loading-progress-text">Готовим пространство для обучения…</div>
+        </div>
     </div>
-    
+
     <div id="blazor-error-ui">
-        <div class="error-container">
+        <div class="error-container" role="alertdialog" aria-modal="true" aria-labelledby="error-title">
             <div class="error-icon">
                 <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -47,20 +50,18 @@
                     <line x1="12" y1="16" x2="12.01" y2="16"></line>
                 </svg>
             </div>
-    
+
             <div class="error-content">
-                <h3>Произошла ошибка</h3>
+                <h3 id="error-title">Произошла ошибка</h3>
                 <p>Приложение столкнулось с непредвиденной ошибкой.</p>
-                <p class="countdown-text">
-                    Автоматическая перезагрузка через <span id="countdown">15</span> сек...
-                </p>
+                <p>Обнови страницу, чтобы попробовать ещё раз.</p>
             </div>
-    
+
             <div class="error-actions">
                 <a href="" class="btn-reload reload">
                     Перезагрузить
                 </a>
-                <button class="btn-dismiss dismiss" onclick="cancelAutoReload()">
+                <button type="button" class="btn-dismiss dismiss" aria-label="Закрыть сообщение об ошибке">
                     <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
                          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -75,25 +76,8 @@
     <script src="js/internal-error.js"></script>
     <script src="_framework/blazor.webassembly.js"></script>
     <script src="_content/MudBlazor/MudBlazor.min.js"></script>
-    
-    <!--TODO: Менять между Dev и Prod средами-->
-    <script>navigator.serviceWorker.register('service-worker.js', {updateViaCache: 'none'});</script>
-<!--    <script>-->
-<!--        // при каждом деплое менять эту версию! -->
-<!--        const SW_VERSION = '1.0.0.1';-->
-<!--        const swUrl = `service-worker.js?v=${SW_VERSION}`;-->
 
-<!--        if ('serviceWorker' in navigator) {-->
-<!--            window.addEventListener('load', () => {-->
-<!--                navigator.serviceWorker.register(swUrl, { updateViaCache: 'none' });-->
-<!--            });-->
-<!--        }-->
-
-<!--        navigator.serviceWorker?.addEventListener('controllerchange', () => {-->
-<!--            window.location.reload();-->
-<!--        });-->
-<!--    </script>-->
-    
+    <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('service-worker.js', { updateViaCache: 'none' });</script>
 </body>
 
 </html>

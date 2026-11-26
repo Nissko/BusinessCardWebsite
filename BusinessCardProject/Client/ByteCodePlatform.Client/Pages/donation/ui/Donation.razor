@@ -1,0 +1,19 @@
+@page "/donation-project"
+@using ZXing
+@using MudExtensions
+@using BusinessCardProject.Client.Shared.config
+<PageTitle>Поддержать проект — БайтКод</PageTitle>
+<div class="page-shell donation-page">
+<header class="page-heading"><span class="eyebrow">СОЗДАЁМ ПРОСТРАНСТВО ЗНАНИЙ</span>
+<h1>Помоги идее расти</h1>
+<p>Твоя поддержка помогает развивать платформу и готовить новые материалы.</p></header>
+<div class="donation-panel">
+<div class="donation-qr">
+<MudPaper Elevation="0" Class="donation-qr-paper">
+<MudBarcode Value="@ProjectInfoGlobalEntity.ProjectQrCodeLink" BarcodeFormat="BarcodeFormat.QR_CODE" Clickable="false" Width="200" Height="200" OuterClass="donation-code-container" Class="donation-code" /></MudPaper><span>Отсканируй QR-код камерой телефона</span></div>
+<div class="donation-copy">
+<MudIcon Icon="@Icons.Material.Rounded.FavoriteBorder" Color="Color.Primary" Size="Size.Large" />
+<h2>Вклад в новые возможности</h2>
+<p>БайтКод развивается благодаря интересу к обучению. Поддержка помогает улучшать платформу и открывать новые направления — от программирования до цифровых навыков и подготовки к экзаменам.</p>
+<p>Спасибо, что помогаешь двигаться дальше. Любая поддержка важна.</p>
+<MudButton Href="@ProjectInfoGlobalEntity.ProjectQrCodeLink" Target="_blank" rel="noopener noreferrer" Variant="Variant.Filled" Color="Color.Primary" Size="Size.Large" EndIcon="@Icons.Material.Rounded.NorthEast">Поддержать проект</MudButton></div></div></div>

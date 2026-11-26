@@ -1,0 +1,8 @@
+@using System.Globalization
+<section class="course-hero">
+<div class="course-hero-copy"><span class="eyebrow">ОТ ИНТЕРЕСА К НАВЫКУ</span>
+<h1>@Course.Name</h1>
+<p>@Course.Description</p>
+<div class="hero-stats"><span class="stat-pill">
+<MudIcon Icon="@Icons.Material.Rounded.PlayCircleOutline" Size="Size.Small" /> @RussianPlural.Format(Course.CountLessons, "урок", "урока", "уроков")</span><span class="stat-pill">@(Course.IsFree ? "Бесплатный курс" : Course.Price.ToString("N0", CultureInfo.GetCultureInfo("ru-RU")) + " ₽")</span></div></div>
+<div class="course-hero-art"><span aria-hidden="true">&lt;/&gt;</span>@if (!string.IsNullOrWhiteSpace(Course.AvatarUrl)) { <img src="@GetLinksService.GetUrlFromImageService(Course.AvatarUrl)" alt="" loading="lazy" onerror="this.hidden=true" /> }</div></section>

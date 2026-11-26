@@ -1,0 +1,18 @@
+@using BusinessCardProject.Client.Entities.course.model
+<div class="catalog-toolbar">
+    <MudTextField T="string" Value="@Search" ValueChanged="SearchChanged" Label="Поиск курса" Placeholder="Название или тема" Variant="Variant.Outlined" Margin="Margin.Dense" Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Rounded.Search" Immediate="true" Clearable="true" Class="catalog-search" />
+    <MudSelect T="CostFilter" Value="Cost" ValueChanged="CostChanged" Label="Стоимость" Variant="Variant.Outlined" Margin="Margin.Dense" Class="catalog-cost">
+<MudSelectItem Value="CostFilter.All">Любая стоимость</MudSelectItem>
+<MudSelectItem Value="CostFilter.Free">Бесплатные</MudSelectItem>
+<MudSelectItem Value="CostFilter.Paid">Платные</MudSelectItem></MudSelect>
+</div>
+<div class="category-tabs" role="group" aria-label="Тематика курса"><button type="button" class="@(string.IsNullOrEmpty(Category) ? "selected" : "")" aria-pressed="@(string.IsNullOrEmpty(Category) ? "true" : "false")" @onclick="() => CategoryChanged.InvokeAsync(string.Empty)">Все курсы</button>@foreach (var item in Categories) { <button type="button" class="@(Category == item.Id ? "selected" : "")" aria-pressed="@(Category == item.Id ? "true" : "false")" @onclick="() => CategoryChanged.InvokeAsync(item.Id)">@item.Name</button> }</div>
+@code {
+    [Parameter] public string Search { get; set; } = string.Empty;
+    [Parameter] public EventCallback<string> SearchChanged { get; set; }
+    [Parameter] public string Category { get; set; } = string.Empty;
+    [Parameter] public EventCallback<string> CategoryChanged { get; set; }
+    [Parameter] public CostFilter Cost { get; set; }
+    [Parameter] public EventCallback<CostFilter> CostChanged { get; set; }
+    [Parameter] public IReadOnlyList<CourseCategory> Categories { get; set; } = [];
+}

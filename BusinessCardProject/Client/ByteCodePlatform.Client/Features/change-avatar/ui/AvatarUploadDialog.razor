@@ -1,0 +1,62 @@
+<MudDialog>
+    <TitleContent>
+        <MudText Typo="Typo.h6" Class="d-flex align-center">
+            <MudIcon Icon="@Icons.Material.Rounded.PhotoCamera" Class="mr-2" Size="Size.Small"/>
+            Загрузка аватара
+        </MudText>
+    </TitleContent>
+
+    <DialogContent>
+        <div class="d-flex flex-column align-center pa-2">
+            <MudAvatar Size="Size.Large" Class="mb-4 avatar-upload-preview">
+                @if (!string.IsNullOrEmpty(PreviewBase64))
+                {
+                    <img class="avatar-upload-image" src="@PreviewBase64" alt="Превью"
+                        />
+                }
+                else if (!string.IsNullOrEmpty(CurrentAvatarUrl))
+                {
+                    <img class="avatar-upload-image" src="@CurrentAvatarUrl" alt="Текущий аватар"
+                        />
+                }
+                else
+                {
+                    <MudIcon Icon="@Icons.Material.Rounded.Person"/>
+                }
+            </MudAvatar>
+
+            <MudFileUpload T="IBrowserFile" Accept="image/png,image/jpeg,image/gif,image/webp"
+                           FilesChanged="OnFileSelected">
+                <ActivatorContent>
+                    <MudButton Class="avatar-upload-picker" Variant="Variant.Outlined" Color="Color.Primary"
+                               StartIcon="@Icons.Material.Rounded.CloudUpload">
+                        Выбрать изображение
+                    </MudButton>
+                </ActivatorContent>
+            </MudFileUpload>
+
+            @if (SelectedFile is not null)
+            {
+                <MudText Typo="Typo.caption" Color="Color.Info" Class="mt-2">
+                    @SelectedFile.Name (@FormatFileSize(SelectedFile.Size))
+                </MudText>
+            }
+
+            @if (!string.IsNullOrEmpty(ErrorMessage))
+            {
+                <MudText Typo="Typo.caption" Color="Color.Error" Class="mt-2 d-flex align-center">
+                    <MudIcon Icon="@Icons.Material.Rounded.ErrorOutline" Size="Size.Small" Class="mr-1"/>
+                    @ErrorMessage
+                </MudText>
+            }
+        </div>
+    </DialogContent>
+
+    <DialogActions>
+        <MudButton Class="text-case-normal" OnClick="CloseDialog" Disabled="_isUploading">Отмена</MudButton>
+        <MudButton Class="avatar-upload-submit" Color="Color.Primary" Variant="Variant.Filled"
+                   OnClick="ConfirmDialog" Disabled="@(!CanSubmit)">
+            @(_isUploading ? "Загружаем…" : "Загрузить")
+        </MudButton>
+    </DialogActions>
+</MudDialog>

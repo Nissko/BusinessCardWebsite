@@ -1,9 +1,12 @@
 @inherits LayoutComponentBase
 @using BusinessCardProject.Client.App.providers
-
-<MudLayout>
-    <ThemeProviders />
-    <MudMainContent Style="display: flex; align-items: center; justify-content: center; min-height: 80vh;">
-        @Body
-    </MudMainContent>
-</MudLayout>
+@using BusinessCardProject.Client.Shared.ui
+@using BusinessCardProject.Client.Features.toggle_theme.ui
+<MudLayout Class="auth-layout"><ThemeProviders />
+<header class="auth-header"><a href="/" aria-label="БайтКод — главная"><BrandLogo /></a><ThemeToggle /></header>
+<MudMainContent Class="auth-main"><aside class="auth-story"><span class="eyebrow">ТВОЁ ПРОСТРАНСТВО РОСТА</span>
+<h2>Всё большое<br />начинается<br /><span>с интереса.</span></h2>
+<p>Новые знания. Полезные навыки.<br />Твои возможности.</p><span class="auth-spark" aria-hidden="true">✳</span>
+<div class="auth-story-tags"><span>Код</span><span>Цифровые навыки</span><span>Экзамены</span></div></aside>
+<main class="auth-form-area">@Body</main></MudMainContent>
+<footer class="auth-footer"><span>БайтКод · Пространство знаний</span><a href="/privacy-policy">Конфиденциальность</a></footer></MudLayout>

@@ -1,0 +1,5 @@
+<MudPaper Elevation="0" Class="author-card pa-6 text-center">
+<MudAvatar Color="Color.Primary" Size="Size.Large">@if (string.IsNullOrEmpty(Author.AvatarId)) { <MudIcon Icon="@Icons.Material.Rounded.Person" /> } else { <img class="avatar-overlay-img" src="@GetLinksService.GetUrlFromImageService(Author.AvatarId)" alt="Преподаватель курса" loading="lazy" /> }</MudAvatar>
+<h2 class="detail-section-title">@Author.Name @Author.Surname</h2>
+<p class="detail-section-subtitle">Преподаватель курса</p>@if (!string.IsNullOrWhiteSpace(Author.AboutUs)) { <MudDivider Class="my-5" />
+<p class="author-bio">@Author.AboutUs</p> }</MudPaper>

@@ -1,0 +1,20 @@
+@page "/user-setting"
+@using BusinessCardProject.Client.Features.select_video_platform.ui
+@using BusinessCardProject.Client.Features.toggle_theme.ui
+<PageTitle>Настройки — БайтКод</PageTitle>
+<div class="page-shell settings-page">
+<header class="page-heading"><span class="eyebrow">ПЛАТФОРМА ПОД ТЕБЯ</span>
+<h1>Как тебе удобно</h1>
+<p>Настрой пространство для комфортного обучения.</p></header>
+<div class="settings-grid">
+<section class="settings-card"><span class="settings-icon">
+<MudIcon Icon="@Icons.Material.Rounded.PlayCircleOutline" /></span>
+<h2>Где смотреть уроки</h2>
+<p>Выбери видеоплатформу. Ссылки в уроках будут открываться на ней.</p><VideoPlatformSelector /></section>
+<section class="settings-card"><span class="settings-icon">
+<MudIcon Icon="@Icons.Material.Rounded.Palette" /></span>
+<h2>Тема оформления</h2>
+<p>Светлая или тёмная — выбери комфортное для глаз оформление.</p>
+<div class="theme-setting"><span>Переключить тему</span><ThemeToggle /></div>
+<div class="settings-hint">
+<MudIcon Icon="@Icons.Material.Rounded.CheckCircleOutline" Size="Size.Small" /> Настройки сохраняются автоматически</div></section></div></div>

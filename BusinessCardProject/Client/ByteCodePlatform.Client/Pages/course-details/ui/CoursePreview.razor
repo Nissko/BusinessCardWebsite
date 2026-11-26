@@ -1,0 +1,19 @@
+@page "/course/{id:guid}"
+@using BusinessCardProject.Client.Widgets.course_details.ui.course_author
+@using BusinessCardProject.Client.Widgets.course_details.ui.course_content
+@using BusinessCardProject.Client.Widgets.course_details.ui.course_hero
+@using CourseService.Proto
+@inject CourseService.CourseServiceClient CourseGrpc
+<PageTitle>@(CourseThemeInfo?.Name ?? "Курс") — БайтКод</PageTitle>
+<div class="page-shell course-page"><a href="/courses" class="course-breadcrumb">
+<MudIcon Icon="@Icons.Material.Rounded.ArrowBack" Size="Size.Small" /> Каталог курсов</a>
+@if (_loading) { <div class="empty-state" aria-busy="true">
+<MudProgressCircular Indeterminate="true" Color="Color.Primary" />
+<h1 class="loading-detail-title">Загружаем курс</h1></div> }
+else if (_error || CourseThemeInfo == null) { <div class="empty-state" role="alert"><span class="empty-state-icon">
+<MudIcon Icon="@Icons.Material.Rounded.MenuBook" /></span>
+<h1 class="loading-detail-title">@(_notFound ? "Курс не найден" : "Не удалось открыть курс")</h1>
+<p>@(_notFound ? "Возможно, курс был удалён или ссылка устарела." : "Проверь соединение и попробуй ещё раз.")</p>@if (!_notFound) { <MudButton OnClick="LoadAsync" Variant="Variant.Filled" Color="Color.Primary">Попробовать снова</MudButton> }<MudButton Href="/courses" Color="Color.Primary">Вернуться в каталог</MudButton></div> }
+else { <div @key="CourseThemeInfo.Id"><CourseHero Course="CourseThemeInfo" />
+<div class="course-detail-grid"><CourseContent Course="CourseThemeInfo" CourseGrpc="CourseGrpc" />@if (CourseThemeInfo.Author != null) { <CourseAuthor Author="CourseThemeInfo.Author" /> }</div></div> }
+</div>

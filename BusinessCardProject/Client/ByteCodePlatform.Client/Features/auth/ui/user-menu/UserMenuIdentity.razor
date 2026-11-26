@@ -1,0 +1,13 @@
+<button type="button" class="user-info user-info-clickable" @onclick="OnClick">
+    <strong class="user-menu-name">@(string.IsNullOrWhiteSpace(Name) ? "Пользователь" : Name)</strong>
+    @if (!string.IsNullOrWhiteSpace(Email))
+    {
+        <span class="user-menu-email">@Email</span>
+    }
+</button>
+
+@code {
+    [Parameter] public string Name { get; set; } = string.Empty;
+    [Parameter] public string Email { get; set; } = string.Empty;
+    [Parameter] public EventCallback OnClick { get; set; }
+}

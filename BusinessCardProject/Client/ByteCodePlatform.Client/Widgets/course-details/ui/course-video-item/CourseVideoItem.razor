@@ -1,0 +1,11 @@
+<MudTreeViewItem T="string" Class="video-item"><BodyContent>
+<div class="d-flex align-center gap-2">
+<MudIcon Icon="@Icons.Material.Rounded.PlayCircleOutline" Color="Color.Primary" Size="Size.Small" /><span class="lesson-label">Урок @(Index + 1). @VideoCourse.Name</span></div></BodyContent><ChildContent>
+<MudPaper Elevation="0" Class="video-card pa-4 mt-1">
+<MudGrid Spacing="3">
+@if (!string.IsNullOrWhiteSpace(VideoCourse.ImgUrl)) { <MudItem xs="12" sm="5">
+<div class="video-preview"><img src="@GetLinksService.GetUrlFromImageService(VideoCourse.ImgUrl)" alt="@VideoCourse.Name" loading="lazy" onerror="this.hidden=true" /></div></MudItem> }
+<MudItem xs="12" sm="@(string.IsNullOrWhiteSpace(VideoCourse.ImgUrl) ? 12 : 7)">
+<h3 class="lesson-heading">@VideoCourse.Name</h3>
+<div class="lesson-actions">@if (!string.IsNullOrEmpty(Link)) { <MudButton Href="@Link" Target="_blank" rel="noopener noreferrer" Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Rounded.PlayArrow">Смотреть урок</MudButton> } else { <p class="lesson-unavailable">Ссылка на видео пока недоступна.</p> }</div></MudItem>
+</MudGrid></MudPaper></ChildContent></MudTreeViewItem>

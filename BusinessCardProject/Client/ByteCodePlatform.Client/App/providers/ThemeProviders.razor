@@ -1,8 +1,9 @@
-﻿@using BusinessCardProject.Client.Entities.Services.Mains
+@using BusinessCardProject.Client.Entities.user.model
 @using BusinessCardProject.Client.Shared.config.theme
 @implements IDisposable
 
 @inject UserSettingService UserSettingService
+@inject IJSRuntime Js
 
 <MudThemeProvider Theme="@Theme" IsDarkMode="@UserSettingService.Settings.IsDark"/>
 <MudPopoverProvider/>
@@ -27,6 +28,11 @@
     protected override void OnInitialized()
     {
         UserSettingService.OnChange += StateHasChanged;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        await Js.InvokeVoidAsync("themeHelper.setTheme", UserSettingService.Settings.IsDark);
     }
 
     public void Dispose()

@@ -1,0 +1,93 @@
+@using Severity = MudBlazor.Severity
+@implements IDisposable
+
+<MudCard Elevation="3" Class="rounded-xl overflow-hidden auth-form-card">
+
+    <MudCardContent Class="pb-2">
+        <div class="d-flex justify-start mb-2">
+            <MudButton Variant="Variant.Text"
+                       Color="Color.Default"
+                       Size="Size.Small"
+                       OnClick="@OnHomeClick"
+                       Class="px-2 text-case-normal">
+                <MudIcon Icon="@Icons.Material.Rounded.Home" Size="Size.Small" Class="mr-1"/>
+                На главную
+            </MudButton>
+        </div>
+
+        <div class="d-flex flex-column align-center text-center mb-5">
+            <MudAvatar Color="Color.Primary" Variant="Variant.Filled" Class="mb-3 auth-form-icon">
+                <MudIcon Icon="@Icons.Material.Rounded.Login" Size="Size.Large"/>
+            </MudAvatar>
+            <MudText Class="auth-form-heading" Typo="Typo.h5" HtmlTag="h1">
+                Рады видеть тебя
+            </MudText>
+        </div>
+
+        <p class="auth-subtitle">Войди в аккаунт, чтобы продолжить обучение.</p>
+        <MudForm Model="@_model" @ref="@_form" Validation="@_validator.ValidateValue" ValidationDelay="300">
+            <MudGrid Spacing="3">
+                <MudItem xs="12">
+                    <MudTextField @bind-Value="_model.Email"
+                                  For="@(() => _model.Email)"
+                                  Immediate="true"
+                                  Label="Электронная почта" InputType="InputType.Email" autocomplete="email"
+                                  Variant="Variant.Outlined"
+                                  Margin="Margin.Dense"
+                                  @onkeydown="HandleEnter"/>
+                </MudItem>
+
+                <MudItem xs="12">
+                    <MudTextField @bind-Value="_model.Password"
+                                  For="@(() => _model.Password)"
+                                  Immediate="true"
+                                  Label="Пароль" autocomplete="current-password"
+                                  Variant="Variant.Outlined"
+                                  Margin="Margin.Dense"
+                                  InputType="@_passwordInputType"
+                                  Adornment="Adornment.End"
+                                  AdornmentIcon="@_passwordIcon"
+                                  IconSize="Size.Medium"
+                                  OnAdornmentClick="TogglePasswordVisibility"
+                                  @onkeydown="HandleEnter"/>
+                </MudItem>
+            </MudGrid>
+
+            <div class="d-flex justify-end mt-2">
+                <MudButton Variant="Variant.Text"
+                           Color="Color.Primary"
+                           Size="Size.Small"
+                           Class="px-2 text-case-normal"
+                           OnClick="@OnForgotPasswordClick">
+                    Забыли пароль?
+                </MudButton>
+            </div>
+
+            @if (!string.IsNullOrEmpty(_errorMessage))
+            {
+                <MudAlert Severity="Severity.Error" Variant="Variant.Filled" Class="mt-4 rounded-lg">
+                    @_errorMessage
+                </MudAlert>
+            }
+        </MudForm>
+    </MudCardContent>
+
+    <MudCardActions Class="flex-column pa-4 pt-0 auth-form-actions">
+        <MudButton Variant="Variant.Filled"
+                   Color="Color.Primary"
+                   Size="Size.Large"
+                   OnClick="HandleLogin"
+                   Disabled="_isLoading"
+                   Class="rounded-lg auth-submit">
+            Войти
+        </MudButton>
+
+        <MudButton Variant="Variant.Text"
+                   Color="Color.Default"
+                   OnClick="@OnRegisterClick"
+                   Class="rounded-lg mt-2 auth-switch">
+            <MudIcon Icon="@Icons.Material.Rounded.PersonAdd" Size="Size.Small" Class="mr-1"/>
+            Нет аккаунта? <span class="auth-switch-accent">Зарегистрироваться</span>
+        </MudButton>
+    </MudCardActions>
+</MudCard>

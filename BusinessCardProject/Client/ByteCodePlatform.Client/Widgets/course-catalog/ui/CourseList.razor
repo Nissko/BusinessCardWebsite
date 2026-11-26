@@ -1,0 +1,21 @@
+@using BusinessCardProject.Client.Entities.course.ui.course_card
+@using BusinessCardProject.Client.Entities.course.ui.course_card_skeleton
+@using BusinessCardProject.Client.Features.filter_courses.ui
+<CourseFilters Search="@_search" SearchChanged="SetSearch" Category="@_category" CategoryChanged="SetCategory" Cost="_cost" CostChanged="SetCost" Categories="Categories" />
+<div class="catalog-results-bar"><span>@(_loading ? "Загружаем курсы…" : _error ? "Каталог временно недоступен" : $"Курсов найдено: {FilteredCourses.Count}")</span>@if (HasFilters) { <MudButton Variant="Variant.Text" Color="Color.Primary" OnClick="ClearFilters" StartIcon="@Icons.Material.Rounded.Close" Size="Size.Small">Сбросить фильтры</MudButton> }</div>
+@if (_loading) { <div class="course-grid" aria-busy="true" aria-label="Загрузка курсов">@for (var i = 0; i < 6; i++) { <CourseCardSkeleton /> }</div> }
+else if (_error) { <div class="empty-state" role="alert"><span class="empty-state-icon">
+<MudIcon Icon="@Icons.Material.Rounded.CloudOff" /></span>
+<h2>Не удалось загрузить курсы</h2>
+<p>Проверь соединение и попробуй ещё раз.</p>
+<MudButton OnClick="LoadAsync" Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Rounded.Refresh">Повторить загрузку</MudButton></div> }
+else if (FilteredCourses.Count == 0) { <div class="empty-state"><span class="empty-state-icon">
+<MudIcon Icon="@Icons.Material.Rounded.SearchOff" /></span>
+<h2>@(HasFilters ? "Ничего не нашлось" : "Здесь скоро появятся курсы")</h2>
+<p>@(HasFilters ? "Попробуй другой запрос или убери часть фильтров." : "Мы готовим материалы для твоего первого шага. Загляни чуть позже.")</p>@if (HasFilters) { <MudButton OnClick="ClearFilters" Variant="Variant.Outlined" Color="Color.Primary">Показать все курсы</MudButton> }</div> }
+else { <div class="course-grid">@foreach (var course in FilteredCourses.Take(_loadedCount)) { <CourseCard @key="course.Id" Course="course" CategoryName="@CategoryName(course)" OnCourseSelected="OnCourseSelected" /> }</div>@if (FilteredCourses.Count > _loadedCount) { <div class="load-more">
+<MudButton OnClick="LoadMore" Variant="Variant.Outlined" Color="Color.Primary" EndIcon="@Icons.Material.Rounded.ExpandMore">Показать ещё</MudButton></div> } }
+<div class="catalog-note">
+<MudIcon Icon="@Icons.Material.Rounded.AutoAwesome" />
+<div><strong>Платформа растёт вместе с тобой</strong>
+<p>В планах — новые языки программирования, Word, Excel и подготовка к ОГЭ и ЕГЭ.</p></div></div>

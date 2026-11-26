@@ -1,6 +1,7 @@
+using BusinessCardProject.Client.Shared.api;
+using BusinessCardProject.Client.Entities.user.model;
 using BusinessCardProject.Client.App;
-using BusinessCardProject.Client.Entities.Services.Mains;
-using BusinessCardProject.Client.Entities.Services.UserAuthentication;
+using BusinessCardProject.Client.Shared.session;
 using Grpc.Net.Client.Web;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
@@ -8,8 +9,7 @@ using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using MudBlazor.Services;
 
 var builder = WebAssemblyHostBuilder.CreateDefault(args);
-//builder.Configuration.AddJsonFile("appsettings.json");
-builder.Configuration.AddJsonFile("appsettings.Development.json");
+// CreateDefault loads appsettings.json and the current environment's settings.
 
 var config = builder.Configuration
              ?? throw new InvalidOperationException("Configuration is not initialized.");
@@ -23,8 +23,14 @@ var courseServiceUrl = config["Services:CourseServiceBaseUrl"]
 var fileServiceUrl = config["Services:FileServiceBaseUrl"]
                 ?? throw new InvalidOperationException("FileServiceBaseUrl is not initialized.");
 
-builder.Services.AddMudServices();
+builder.Services.AddMudServices(options =>
+{
+    options.SnackbarConfiguration.ClearAfterNavigation = true;
+    options.SnackbarConfiguration.PreventDuplicates = true;
+    options.SnackbarConfiguration.PositionClass = MudBlazor.Defaults.Classes.Position.BottomRight;
+});
 builder.Services.AddMudBlazorResizeListener();
+builder.Services.AddScoped<BusinessCardProject.Client.Entities.course.api.CourseCatalogService>();
 
 /* Инициализация кэша и сервисов */
 builder.Services.AddScoped<UserSettingService>();
@@ -87,10 +93,7 @@ userSettings.SetAuthorizationGrpcClient(host.Services
 userSettings.SetTokenStorage(host.Services.GetRequiredService<TokenStore>());
 
 var auth = host.Services.GetRequiredService<ClientAuthenticationService>();
-if (!await auth.ValidateTokenOnLoad())
-{
-    var navManager = host.Services.GetRequiredService<NavigationManager>();
-    navManager.NavigateTo("/login", forceLoad: true);
-}
+// Public pages remain available when no valid session exists.
+await auth.ValidateTokenOnLoad();
 
 await host.RunAsync();

@@ -1,0 +1,9 @@
+@using Microsoft.AspNetCore.Components.Web
+@if (!IsAuthenticated) { <MudButton Href="/login" Variant="Variant.Filled" Color="Color.Primary" Class="user-menu-login">Войти</MudButton> }
+else { <MudMenu Dense="true" AnchorOrigin="Origin.BottomRight" TransformOrigin="Origin.TopRight" Class="user-menu" @ref="_menu"><ActivatorContent>
+<MudIconButton Icon="@Icons.Material.Rounded.AccountCircle" Color="Color.Inherit" aria-label="Открыть меню профиля" /></ActivatorContent><ChildContent><UserMenuIdentity Name="@UserName" Email="@UserEmail" OnClick="GoToProfile" />
+<MudDivider />
+<MudMenuItem Icon="@Icons.Material.Rounded.Person" Href="/user-profile" Label="Личный кабинет" />
+<MudMenuItem Icon="@Icons.Material.Rounded.Settings" Href="/user-setting" Label="Настройки" />
+<MudDivider />
+<MudMenuItem Icon="@Icons.Material.Rounded.Logout" OnClick="OnLogoutClick" Label="Выйти из аккаунта" Class="logout-item" /></ChildContent></MudMenu> }

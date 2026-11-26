@@ -1,0 +1,10 @@
+@using BusinessCardProject.Client.Widgets.course_details.ui.course_module_item
+<MudPaper Elevation="0" Class="content-card pa-6">
+<div class="content-header">
+<h2 class="detail-section-title">Программа курса</h2>
+<p class="detail-section-subtitle">@RussianPlural.Format(CourseModules?.CourseModules.Count ?? 0, "модуль", "модуля", "модулей") · Проходи в своём темпе</p></div>
+@if (_loading) { <MudProgressLinear Indeterminate="true" Color="Color.Primary" Class="mt-4" /> }
+else if (_error) { <MudAlert Severity="Severity.Warning" Class="mt-4">Не удалось загрузить программу курса.<MudButton OnClick="LoadAsync" Color="Color.Primary">Повторить</MudButton></MudAlert> }
+else if (CourseModules == null || CourseModules.CourseModules.Count == 0) { <MudAlert Severity="Severity.Info" Variant="Variant.Outlined" Class="mt-4">Программа курса готовится. Материалы появятся здесь после публикации.</MudAlert> }
+else { <MudTreeView T="string" Hover="true" ExpandOnClick="true" Dense="true" Class="mt-4">@foreach (var module in CourseModules.CourseModules) { <CourseModuleItem @key="module.Id" Module="module" CourseGrpc="CourseGrpc" /> }</MudTreeView> }
+</MudPaper>

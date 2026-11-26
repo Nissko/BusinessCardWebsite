@@ -1,0 +1,56 @@
+@using BusinessCardProject.Client.Shared.api
+<MudPaper Elevation="2" Class="profile-header rounded-xl mb-6 overflow-hidden">
+    <div class="d-flex flex-column align-center pa-6">
+        @if (UserInfoResponse != null)
+        {
+            <button type="button" class="avatar-editable mb-3" @onclick="HandleAvatarClick" aria-label="Изменить аватар">
+                <span class="profile-avatar">
+                    @if (string.IsNullOrEmpty(UserInfoResponse.UserAvatar))
+                    {
+                        <MudIcon Icon="@Icons.Material.Rounded.Person"/>
+                    }
+                    else
+                    {
+                        <img class="profile-avatar-image"
+                             Src="@GetLinksService.GetUrlFromImageService(UserInfoResponse.UserAvatar)"
+                             alt="Аватар"/>
+                    }
+                </span>
+
+                <div class="avatar-overlay">
+                    <MudIcon Class="avatar-camera-icon" Icon="@Icons.Material.Rounded.PhotoCamera" Size="Size.Medium"/>
+                </div>
+            </button>
+
+            <MudText Typo="Typo.h5" Class="font-weight-bold mb-1">
+                @UserInfoResponse.Name @UserInfoResponse.Surname
+            </MudText>
+
+            <MudText Typo="Typo.body1" Class="mb-1">
+                @UserInfoResponse.Nickname
+            </MudText>
+
+            <MudText Typo="Typo.body1" Class="mb-4">
+                @UserInfoResponse.Email
+            </MudText>
+
+
+        }
+        else
+        {
+            <MudSkeleton Class="profile-skeleton-avatar" SkeletonType="SkeletonType.Circle"/>
+
+            <MudText Typo="Typo.h5" Class="font-weight-bold mb-1">
+                <MudSkeleton Class="profile-skeleton-name" SkeletonType="SkeletonType.Text"/>
+            </MudText>
+
+            <MudText Typo="Typo.body1" Class="mb-1">
+                <MudSkeleton Class="profile-skeleton-nickname" SkeletonType="SkeletonType.Text"/>
+            </MudText>
+
+            <MudText Typo="Typo.body1" Class="mb-4">
+                <MudSkeleton Class="profile-skeleton-email" SkeletonType="SkeletonType.Text"/>
+            </MudText>
+        }
+    </div>
+</MudPaper>

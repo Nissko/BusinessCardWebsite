@@ -1,0 +1,10 @@
+@using BusinessCardProject.Client.Widgets.course_details.ui.course_video_item
+<MudTreeViewItem T="string" Class="module-item"><BodyContent>
+<div class="lesson-label"><strong>@Module.Name</strong>
+<p class="detail-section-subtitle">@(_loading ? "Загрузка уроков…" : RussianPlural.Format(VideoCourses?.CourseContents.Count ?? 0, "урок", "урока", "уроков"))</p></div></BodyContent><ChildContent>
+<div class="module-children">
+@if (_loading) { <MudProgressLinear Indeterminate="true" Color="Color.Primary" /> }
+else if (_error) { <MudAlert Severity="Severity.Warning" Dense="true">Не удалось загрузить уроки.<MudButton OnClick="LoadAsync" Color="Color.Primary">Повторить</MudButton></MudAlert> }
+else if (VideoCourses != null && VideoCourses.CourseContents.Any()) { @foreach (var (video, index) in VideoCourses.CourseContents.Select((v, i) => (v, i))) { <CourseVideoItem @key="video.Id" VideoCourse="video" Index="index" /> } }
+else { <MudAlert Severity="Severity.Info" Variant="Variant.Outlined" Dense="true">Уроки готовятся к публикации.</MudAlert> }
+</div></ChildContent></MudTreeViewItem>

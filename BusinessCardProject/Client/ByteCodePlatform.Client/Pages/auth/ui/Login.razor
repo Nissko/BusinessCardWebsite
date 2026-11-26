@@ -1,0 +1,11 @@
+@page "/login"
+<PageTitle>Вход — БайтКод</PageTitle>
+@using BusinessCardProject.Client.Features.auth.ui.login_form
+
+<MudContainer MaxWidth="MaxWidth.Small" Class="py-8 py-sm-12 px-4">
+    <LoginForm OnRegisterClick="@(() => NavManager.NavigateTo("/register"))" />
+</MudContainer>
+
+@code {
+    [Inject] private NavigationManager NavManager { get; set; } = null!;
+}

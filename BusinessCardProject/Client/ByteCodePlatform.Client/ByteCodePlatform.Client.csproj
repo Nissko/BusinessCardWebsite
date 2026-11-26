@@ -28,7 +28,7 @@
   <ItemGroup>
     <ServiceWorker Include="wwwroot\service-worker.js" PublishedContent="wwwroot\service-worker.published.js" />
   </ItemGroup>
-  
+
   <ItemGroup>
     <Content Update="Dockerfile">
       <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
@@ -50,22 +50,22 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
-  
+
   <ItemGroup>
-    <Protobuf Include="Entities\Protos\auth-service.proto">
+    <Protobuf Include="Shared\api\protos\auth-service.proto">
       <Generator>MSBuild:Compile</Generator>
     </Protobuf>
-    <Protobuf Include="Entities\Protos\course-service.proto">
+    <Protobuf Include="Shared\api\protos\course-service.proto">
       <Generator>MSBuild:Compile</Generator>
     </Protobuf>
-    <Protobuf Include="Entities\Protos\files-service.proto">
+    <Protobuf Include="Shared\api\protos\files-service.proto">
       <Generator>MSBuild:Compile</Generator>
     </Protobuf>
-    <Protobuf Include="Entities\Protos\user-service.proto">
+    <Protobuf Include="Shared\api\protos\user-service.proto">
       <Generator>MSBuild:Compile</Generator>
     </Protobuf>
   </ItemGroup>
-  
+
   <ItemGroup>
     <_ContentIncludedByDefault Remove="Pages\BasePages\DonationPage\Donation2.razor" />
   </ItemGroup>

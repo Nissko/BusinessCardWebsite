@@ -1,0 +1,8 @@
+@using BusinessCardProject.Client.Features.auth.ui.user_menu
+@using BusinessCardProject.Client.Features.toggle_theme.ui
+@using BusinessCardProject.Client.Shared.ui
+<MudAppBar Elevation="0" Class="platform-header">
+<div class="header-inner">
+<MudIconButton Class="mobile-menu-button" Icon="@Icons.Material.Rounded.Menu" Color="Color.Inherit" OnClick="ToggleDrawer" aria-label="Открыть меню" aria-controls="platform-navigation" aria-expanded="@(UserSettingService.Settings.IsDrawerOpen ? "true" : "false")" /><a href="/" class="brand-link" aria-label="БайтКод — главная"><BrandLogo /></a>
+<nav class="header-nav" aria-label="Основная навигация"><NavLink href="/" Match="NavLinkMatch.All">Главная</NavLink><NavLink href="/courses">Каталог курсов</NavLink><NavLink href="/donation-project">Поддержать проект <span aria-hidden="true">↗</span></NavLink></nav>
+<div class="header-actions"><ThemeToggle /><UserMenu /></div></div></MudAppBar>

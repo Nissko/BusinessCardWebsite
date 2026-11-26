@@ -22,16 +22,19 @@ namespace ByteCodePlatform.Application.Application.Repositories.Handlers.Courses
 
         public async Task<CourseThemeDto> Handle(AddCourseThemeCommand request, CancellationToken cancellationToken)
         {
-            var programLanguage = ProgrammingLanguageCategoryEnum.FromId(request.ProgrammingLanguageId);
+            var programLanguage = await _context.ProgrammingLanguageCategory
+                .FindAsync([request.ProgrammingLanguageId],
+                    cancellationToken) ?? throw new Exception("Язык программирования не найден");
 
             var author = await _context.Author.FirstOrDefaultAsync(x => x.Id == request.AuthorId,
                              cancellationToken: cancellationToken) ??
                          throw new Exception("Автор не найден");
-        
-            var courseThemeEntity = new CourseThemeEntity(request.Name, request.Description, request.AvatarUrl, request.Price,
-                request.OldPrice, ProgrammingLanguageCategoryEnum.GetId(programLanguage), author.Id,
+
+            var courseThemeEntity = new CourseThemeEntity(request.Name, request.Description, request.AvatarUrl,
+                request.Price,
+                request.OldPrice, programLanguage.Id, author.Id,
                 SystemClock.Instance.GetCurrentInstant());
-        
+
             courseThemeEntity.ThemeFieldProperties.SetDefault(courseThemeEntity.Id);
 
             _context.CourseTheme.Add(courseThemeEntity);
